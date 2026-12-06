@@ -1,0 +1,23 @@
+Completed run; see 00_protocol.json for definitions.
+{
+  "applicants": 10,
+  "requested": 30,
+  "with_valid_cf": 9,
+  "no_cf_found": 1,
+  "errors": 0,
+  "returned_valid": 27,
+  "returned_dense": 30,
+  "returned_sparse": 30,
+  "returned_total": 60,
+  "unique_dense": 30,
+  "unique_sparse": 8,
+  "unique_candidates": 38,
+  "duplicate_candidates": 22,
+  "candidate_validity_numerator": 27,
+  "candidate_validity_denominator": 38,
+  "candidate_validity_definition": "Valid deduplicated unique candidates / all deduplicated unique candidates; union of dense and sparse profiles, deduplicated within each applicant. Unique source is first occurrence (dense before sparse).",
+  "applicant_success_rate": 0.9,
+  "candidate_validity": 0.7105263157894737,
+  "mean_sparsity": 1.7777777777777777,
+  "mean_scaled_L1_proximity": 0.9865823846219434
+}

@@ -1,0 +1,16 @@
+Hypothetical profile edits; not loan approvals or verified future recourse.
+History and granted credit limit are immutable. PAY_1=-1 means paid in full; 0 means revolving credit.
+Scenario: bill reduction covered by incremental next payment; payment cap = max(observed payment, max(current bill,0) + 1,000 NT$).
+Current repayment status may stay unchanged or improve to -1/0; paid-in-full cannot become revolving credit; no-consumption stays unchanged.
+Affordability is an assumed cap; income, expenses and temporal transition data are unavailable.
+Cost = continuous change / training SD plus one per categorical change. No minimality guarantee.
+Applicant 6315: hypothetical profile edits (rank 1, scaled cost=0.111, model default score 0.660 -> 0.615): PAY_AMT1: 2,500 -> 4,373
+Applicant 28501: hypothetical profile edits (rank 1, scaled cost=0.680, model default score 0.727 -> 0.610): PAY_AMT1: 1,800 -> 13,234
+Applicant 19817: hypothetical profile edits (rank 1, scaled cost=1.510, model default score 0.860 -> 0.304): PAY_AMT1: 1,593 -> 10,165; PAY_1: 2 -> 0
+Applicant 5963: hypothetical profile edits (rank 1, scaled cost=1.030, model default score 0.694 -> 0.481): PAY_AMT1: 0 -> 497; PAY_1: 1 -> 0
+Applicant 14588: no_cf_found in finite search; this does not establish infeasibility. 
+Applicant 24172: hypothetical profile edits (rank 1, scaled cost=0.885, model default score 0.722 -> 0.630): BILL_AMT1: 18,534 -> 8,367; PAY_AMT1: 0 -> 12,541
+Applicant 23069: hypothetical profile edits (rank 1, scaled cost=0.075, model default score 0.709 -> 0.653): PAY_AMT1: 0 -> 1,269
+Applicant 8129: hypothetical profile edits (rank 1, scaled cost=1.237, model default score 0.917 -> 0.631): PAY_AMT1: 3,407 -> 7,389; PAY_1: 2 -> 0
+Applicant 27281: hypothetical profile edits (rank 1, scaled cost=1.007, model default score 0.733 -> 0.642): PAY_AMT1: 0 -> 115; PAY_1: 1 -> -1
+Applicant 17133: hypothetical profile edits (rank 1, scaled cost=1.391, model default score 0.862 -> 0.314): PAY_AMT1: 0 -> 6,571; PAY_1: 3 -> -1

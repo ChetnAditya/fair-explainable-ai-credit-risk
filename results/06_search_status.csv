@@ -1,0 +1,11 @@
+applicant,requested,returned_dense,returned_sparse,unique_dense,unique_sparse,unique_candidates,valid_candidates,status,error,returned_total,duplicate_candidates,candidate_validity_numerator,candidate_validity_denominator,candidate_validity,runtime_seconds
+6315,3,3,3,3,3,6,4,success,,6,0,4,6,0.6666666666666666,6.381781600008253
+28501,3,3,3,3,0,3,3,success,,6,3,3,3,1.0,2.111885100021027
+19817,3,3,3,3,0,3,2,success,,6,3,2,3,0.6666666666666666,2.379617300000973
+5963,3,3,3,3,2,5,3,success,,6,1,3,5,0.6,4.339959600009024
+14588,3,3,3,3,0,3,0,no_cf_found,,6,3,0,3,0.0,2.229728099948261
+24172,3,3,3,3,1,4,4,success,,6,2,4,4,1.0,2.966995999973733
+23069,3,3,3,3,0,3,3,success,,6,3,3,3,1.0,2.032968499988783
+8129,3,3,3,3,0,3,3,success,,6,3,3,3,1.0,1.9723773000296205
+27281,3,3,3,3,1,4,4,success,,6,2,4,4,1.0,3.1224919999949634
+17133,3,3,3,3,1,4,1,success,,6,2,1,4,0.25,2.910223599988967

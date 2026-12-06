@@ -1,0 +1,1752 @@
+Reading additional input from stdin...
+2026-12-05T11:12:20.558742Z  WARN codex_mcp_startup: MCP server unavailable server_name="github" reason="initialization failed"
+2026-12-05T11:12:20.572597Z  WARN codex_mcp_startup: MCP server unavailable server_name="github" reason="initialization failed"
+OpenAI Codex v0.174.0
+--------
+workdir: D:\BABU\project
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a245e7-a12b-72c0-ba92-cf47ab0dc4d2
+--------
+user
+You are a second-opinion reviewer for a final-year project 'Fair and Explainable AI for Financial Risk Management: SHAP, LIME and Counterfactual Analysis'. Read run_all.py, README.md, results/*.csv, results/06_recommendations.txt, and notes/chapter2.txt (the student's lit review, which defines the 7 evaluation dimensions). Report: (1) correctness bugs or methodological flaws in run_all.py (SHAP/LIME comparison, stability protocol, fairness metrics incl. which class is 'favourable', DiCE counterfactual setup), (2) claims in README not supported by results, (3) gaps vs what chapter2 promises. Rank by severity, cite file:line, give concrete fixes. Do not edit files.
+warning: Codex is ignoring 4 unrecognized configuration settings. Check for typos or deprecated settings.
+  user (C:\Users\study\.codex\config.toml): `mcp_servers.Sanity.type` is ignored.
+  user (C:\Users\study\.codex\config.toml): `mcp_servers.shaders.type` is ignored.
+  user (C:\Users\study\.codex\config.toml): `profiles.ollama-launch.forced_login_method` is ignored.
+  ... and 1 more ignored settings.
+warning: Codex is ignoring 4 unrecognized configuration settings. Check for typos or deprecated settings.
+  user (C:\Users\study\.codex\config.toml): `mcp_servers.Sanity.type` is ignored.
+  user (C:\Users\study\.codex\config.toml): `mcp_servers.shaders.type` is ignored.
+  user (C:\Users\study\.codex\config.toml): `profiles.ollama-launch.forced_login_method` is ignored.
+  ... and 1 more ignored settings.
+warning: clamping SessionEnd hook timeout to 3s in C:\Users\study\.codex\hooks.json
+2026-12-05T11:12:22.473352Z  WARN codex_mcp_startup: MCP server unavailable server_name="shaders" reason="startup still pending; omitted from this turn"
+2026-12-05T11:12:22.473487Z  WARN codex_mcp_startup: MCP server unavailable server_name="stitch" reason="startup still pending; omitted from this turn"
+hook: SessionStart
+hook: SessionStart
+hook: SessionStart Completed
+hook: SessionStart Completed
+codex
+I’ll read the code, results, README, and literature review, then rank the findings with file-and-line evidence and concrete fixes.
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'C:\\Users\\study\\.codex\\LEAN-CTX.md'" in D:\BABU\project
+ succeeded in 1573ms:
+# lean-ctx â€” Context Engineering Layer (Hybrid Mode)
+
+lean-ctx is available via **both** MCP tools and CLI commands.
+Use whichever path the current environment supports.
+
+## MCP tools (preferred when available)
+
+| Tool | Purpose |
+|------|---------|
+| `ctx_read` | Cached, compressed file reads (6 modes) |
+| `ctx_shell` | Shell commands with pattern compression (95+ patterns) |
+| `ctx_search` | Token-efficient code search |
+| `ctx_tree` | Compact directory maps |
+
+## CLI fallback
+
+Prefix shell commands with `lean-ctx -c` for compressed output:
+
+```bash
+lean-ctx -c git status    # instead of: git status
+lean-ctx -c cargo test    # instead of: cargo test
+lean-ctx -c ls src/       # instead of: ls src/
+```
+
+This saves 60-90% tokens per command. Works with: git, cargo, npm, pnpm, docker, kubectl, pip, ruff, go, curl, grep, find, ls, aws, helm, and 95+ more commands.
+Use `lean-ctx -c --raw <cmd>` to skip compression and get full output.
+
+## When to use which
+
+- **Codex Desktop / Cloud**: MCP tools are the primary path (CLI may not be available).
+- **Codex CLI**: Both paths work; CLI is slightly faster for shell commands.
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+2026-12-05T11:12:50.857304Z ERROR codex_core::tools::router: error=Command blocked by PreToolUse hook: Command should run via lean-ctx for compact output. Do not retry the original command. Re-run with: /c/Users/study/AppData/Roaming/npm/lean-ctx.cmd -c 'rg --files -g '\''AGENTS.md'\'' -g '\''run_all.py'\'' -g '\''README.md'\'' -g '\''results/**'\'' -g '\''notes/chapter2.txt'\'' -g '\''*requirements*'\'' -g '\''*lock*'\'''. Command: rg --files -g 'AGENTS.md' -g 'run_all.py' -g 'README.md' -g 'results/**' -g 'notes/chapter2.txt' -g '*requirements*' -g '*lock*'
+hook: PreToolUse Blocked
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'lean-ctx -c "rg --files -g AGENTS.md -g run_all.py -g README.md -g results/** -g notes/chapter2.txt -g *requirements* -g *lock*"' in D:\BABU\project
+ exited 1 in 782ms:
+lean-ctx : File C:\Users\study\AppData\Roaming\npm\lean-ctx.ps1 cannot be loaded because running scripts is disabled 
+on this system. For more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
+At line:2 char:1
++ lean-ctx -c "rg --files -g AGENTS.md -g run_all.py -g README.md -g re ...
++ ~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'lean-ctx.cmd -c "rg --files -g AGENTS.md -g run_all.py -g README.md -g results/** -g notes/chapter2.txt -g *requirements* -g *lock*"' in D:\BABU\project
+ succeeded in 2276ms:
+results/summary.json
+results/run_log.txt
+results/06_recommendations.txt
+results/06_counterfactuals.csv
+results/05_fairness_metrics.csv
+results/05_fairness_by_group.csv
+results/04_explanation_stability.csv
+results/03_shap_vs_lime_agreement.csv
+results/03_global_importance_shap_vs_lime.csv
+results/02_model_performance.csv
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Force; Get-ChildItem -LiteralPath 'notes' -Force" in D:\BABU\project
+ succeeded in 1129ms:
+
+
+    Directory: D:\BABU\project
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----         12/5/2026   4:05 PM                .venv                                                                
+d-----         12/5/2026   4:09 PM                data                                                                 
+d-----         12/5/2026   4:11 PM                figures                                                              
+d-----         12/5/2026   4:41 PM                notes                                                                
+d-----         12/5/2026   4:11 PM                results                                                              
+-a----         12/5/2026   4:17 PM           4331 README.md                                                            
+-a----         12/5/2026   4:17 PM            165 requirements.txt                                                     
+-a----         12/5/2026   4:13 PM          16100 run_all.py                                                           
+
+
+    Directory: D:\BABU\project\notes
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----         12/5/2026   4:42 PM              0 agy_base_log.txt                                                     
+-a----         12/5/2026   4:42 PM              0 agy_survey_log.txt                                                   
+-a----         12/5/2026   4:41 PM          77240 base_paper.txt                                                       
+-a----         12/5/2026   4:41 PM          21856 chapter2.txt                                                         
+-a----         12/5/2026   4:42 PM              0 codex_log.txt                                                        
+-a----         12/5/2026   4:41 PM              0 codex_review.md                                                      
+-a----         12/5/2026   4:41 PM         164082 survey.txt                                                           
+
+
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$files=Get-ChildItem -LiteralPath '"'results' -File; foreach("'$f in $files) { Write-Output $f.Name; $n=0; Get-Content -LiteralPath $f.FullName | ForEach-Object { $n++; '"'{0,4}: {1}' -f "'$n,$_ } }' in D:\BABU\project
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$files=@('"'README.md','notes/chapter2.txt','requirements.txt'); foreach("'$f in $files) { Write-Output $f; $n=0; Get-Content -LiteralPath $f | ForEach-Object { $n++; '"'{0,4}: {1}' -f "'$n,$_ } }' in D:\BABU\project
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$n=0; Get-Content -LiteralPath '"'run_all.py' | ForEach-Object { "'$n++; '"'{0,4}: {1}' -f "'$n,$_ }' in D:\BABU\project
+ succeeded in 1047ms:
+   1: """Fair and Explainable AI for Financial Risk Management: SHAP, LIME and Counterfactual Analysis.
+   2: 
+   3: Runs the full proposed framework (Flowchart 2) end to end:
+   4:   1. preprocessing  2. four models + evaluation  3. SHAP vs LIME comparison
+   5:   4. explanation stability  5. fairness & bias  6. counterfactual recommendations
+   6: All tables go to results/, all figures to figures/.
+   7: Usage:  .venv/Scripts/python run_all.py  [--fast]
+   8: """
+   9: import sys, warnings, json
+  10: import numpy as np, pandas as pd, matplotlib
+  11: matplotlib.use("Agg")
+  12: import matplotlib.pyplot as plt
+  13: from pathlib import Path
+  14: from scipy.stats import spearmanr
+  15: from sklearn.model_selection import train_test_split
+  16: from sklearn.pipeline import make_pipeline
+  17: from sklearn.preprocessing import StandardScaler
+  18: from sklearn.linear_model import LogisticRegression
+  19: from sklearn.tree import DecisionTreeClassifier
+  20: from sklearn.ensemble import RandomForestClassifier
+  21: from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score
+  22: from xgboost import XGBClassifier
+  23: import shap
+  24: from lime.lime_tabular import LimeTabularExplainer
+  25: from fairlearn.metrics import MetricFrame, selection_rate, true_positive_rate, false_positive_rate, \
+  26:     demographic_parity_difference, equalized_odds_difference, demographic_parity_ratio
+  27: import dice_ml
+  28: 
+  29: warnings.filterwarnings("ignore")
+  30: FAST = "--fast" in sys.argv
+  31: SEED = 42
+  32: N_EXPLAIN = 20 if FAST else 100      # instances for SHAP-vs-LIME and stability
+  33: N_PERTURB = 3 if FAST else 10        # noisy copies per instance
+  34: N_CF = 3 if FAST else 10             # rejected applicants for counterfactuals
+  35: ROOT = Path(__file__).parent
+  36: RES, FIG = ROOT / "results", ROOT / "figures"
+  37: RES.mkdir(exist_ok=True); FIG.mkdir(exist_ok=True)
+  38: rng = np.random.default_rng(SEED)
+  39: 
+  40: # ---------------------------------------------------------------- 1. data
+  41: df = pd.read_csv(ROOT / "data" / "credit_default.csv").drop(columns="ID")
+  42: df = df.rename(columns={"default payment next month": "DEFAULT", "PAY_0": "PAY_1"})
+  43: # undocumented codes folded into "other" (UCI documentation: EDUCATION 1-4, MARRIAGE 1-3)
+  44: df["EDUCATION"] = df["EDUCATION"].where(df["EDUCATION"].between(1, 4), 4)
+  45: df["MARRIAGE"] = df["MARRIAGE"].where(df["MARRIAGE"].between(1, 3), 3)
+  46: assert df.isna().sum().sum() == 0
+  47: y = df.pop("DEFAULT")
+  48: X = df
+  49: FEATS = list(X.columns)
+  50: X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, stratify=y, random_state=SEED)
+  51: pos_w = (y_tr == 0).sum() / (y_tr == 1).sum()   # class imbalance handling
+  52: pd.DataFrame({"rows": [len(df)], "features": [len(FEATS)], "default_rate": [y.mean()],
+  53:               "train": [len(X_tr)], "test": [len(X_te)]}).to_csv(RES / "01_dataset_summary.csv", index=False)
+  54: 
+  55: # ---------------------------------------------------------------- 2. models
+  56: models = {
+  57:     "Logistic Regression": make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, class_weight="balanced")),
+  58:     "Decision Tree": DecisionTreeClassifier(max_depth=6, class_weight="balanced", random_state=SEED),
+  59:     "Random Forest": RandomForestClassifier(n_estimators=300, max_depth=10, class_weight="balanced",
+  60:                                             n_jobs=-1, random_state=SEED),
+  61:     "XGBoost": XGBClassifier(n_estimators=400, max_depth=4, learning_rate=0.05, subsample=0.8,
+  62:                              colsample_bytree=0.8, scale_pos_weight=pos_w, eval_metric="auc",
+  63:                              random_state=SEED, n_jobs=-1),
+  64: }
+  65: rows = []
+  66: for name, m in models.items():
+  67:     m.fit(X_tr, y_tr)
+  68:     p = m.predict_proba(X_te)[:, 1]; yh = (p >= 0.5).astype(int)
+  69:     rows.append({"model": name, "accuracy": accuracy_score(y_te, yh), "precision": precision_score(y_te, yh),
+  70:                  "recall": recall_score(y_te, yh), "f1": f1_score(y_te, yh), "roc_auc": roc_auc_score(y_te, p)})
+  71: perf = pd.DataFrame(rows).round(4)
+  72: perf.to_csv(RES / "02_model_performance.csv", index=False)
+  73: print(perf.to_string(index=False))
+  74: xgb = models["XGBoost"]
+  75: predict_fn = xgb.predict_proba
+  76: 
+  77: # ---------------------------------------------------------------- 3. SHAP and LIME
+  78: tree_expl = shap.TreeExplainer(xgb)
+  79: sv_test = tree_expl(X_te.iloc[:2000])
+  80: plt.figure(); shap.plots.bar(sv_test, max_display=15, show=False); plt.tight_layout()
+  81: plt.savefig(FIG / "shap_global_bar.png", dpi=150); plt.close("all")
+  82: plt.figure(); shap.plots.beeswarm(sv_test, max_display=15, show=False); plt.tight_layout()
+  83: plt.savefig(FIG / "shap_beeswarm.png", dpi=150); plt.close("all")
+  84: plt.figure(); shap.plots.waterfall(sv_test[0], max_display=12, show=False); plt.tight_layout()
+  85: plt.savefig(FIG / "shap_local_waterfall.png", dpi=150); plt.close("all")
+  86: 
+  87: lime_expl = LimeTabularExplainer(X_tr.values, feature_names=FEATS, class_names=["no default", "default"],
+  88:                                  discretize_continuous=False, mode="classification", random_state=SEED)
+  89: 
+  90: def proba_np(a):
+  91:     return predict_fn(pd.DataFrame(a, columns=FEATS))
+  92: 
+  93: def shap_vec(x):
+  94:     return tree_expl(pd.DataFrame([x], columns=FEATS)).values[0]
+  95: 
+  96: def lime_vec(x, seed=SEED):
+  97:     lime_expl.random_state = np.random.RandomState(seed)
+  98:     e = lime_expl.explain_instance(np.asarray(x, dtype=float), proba_np, num_features=len(FEATS), num_samples=2000)
+  99:     v = np.zeros(len(FEATS))
+ 100:     for i, w in e.as_map()[1]:
+ 101:         v[i] = w
+ 102:     return v
+ 103: 
+ 104: def topk(v, k=5):
+ 105:     return set(np.argsort(-np.abs(v))[:k])
+ 106: 
+ 107: def rank_corr(a, b):
+ 108:     return spearmanr(np.abs(a), np.abs(b)).correlation
+ 109: 
+ 110: idx = rng.choice(len(X_te), N_EXPLAIN, replace=False)
+ 111: sample = X_te.iloc[idx].values
+ 112: S = np.array([shap_vec(x) for x in sample])
+ 113: L = np.array([lime_vec(x) for x in sample])
+ 114: agree = pd.DataFrame({
+ 115:     "spearman_rank_corr": [rank_corr(s, l) for s, l in zip(S, L)],
+ 116:     "top5_jaccard": [len(topk(s) & topk(l)) / len(topk(s) | topk(l)) for s, l in zip(S, L)],
+ 117:     "sign_agreement_top5": [np.mean(np.sign(s[list(topk(s))]) == np.sign(l[list(topk(s))])) for s, l in zip(S, L)],
+ 118: })
+ 119: agree.describe().round(4).to_csv(RES / "03_shap_vs_lime_agreement.csv")
+ 120: glob = pd.DataFrame({"feature": FEATS, "mean_abs_shap": np.abs(S).mean(0), "mean_abs_lime": np.abs(L).mean(0)})
+ 121: glob["shap_rank"] = glob.mean_abs_shap.rank(ascending=False).astype(int)
+ 122: glob["lime_rank"] = glob.mean_abs_lime.rank(ascending=False).astype(int)
+ 123: glob.sort_values("shap_rank").to_csv(RES / "03_global_importance_shap_vs_lime.csv", index=False)
+ 124: g = glob.sort_values("shap_rank").head(12)
+ 125: ax = g.set_index("feature")[["mean_abs_shap", "mean_abs_lime"]].apply(lambda c: c / c.max()).plot.barh(figsize=(7, 5))
+ 126: ax.invert_yaxis(); ax.set_xlabel("normalised mean |attribution|"); ax.set_title("Global importance: SHAP vs LIME")
+ 127: plt.tight_layout(); plt.savefig(FIG / "shap_vs_lime_global.png", dpi=150); plt.close("all")
+ 128: lime_expl.random_state = np.random.RandomState(SEED)
+ 129: lime_expl.explain_instance(X_te.values[0].astype(float), proba_np, num_features=10, num_samples=2000) \
+ 130:     .as_pyplot_figure().savefig(FIG / "lime_local_example.png", dpi=150, bbox_inches="tight"); plt.close("all")
+ 131: 
+ 132: # ---------------------------------------------------------------- 4. stability
+ 133: # (a) small input perturbation: Gaussian noise = 1% of feature std, categorical/status columns untouched
+ 134: cont = [i for i, f in enumerate(FEATS) if f.startswith(("LIMIT", "BILL", "PAY_AMT")) or f == "AGE"]
+ 135: sd = X_tr.values.std(0)
+ 136: stab = {"SHAP": {"perturb": [], "top5": []}, "LIME": {"perturb": [], "top5": []}}
+ 137: for x, s0, l0 in zip(sample, S, L):
+ 138:     for _ in range(N_PERTURB):
+ 139:         xp = x.astype(float).copy(); xp[cont] += rng.normal(0, 0.01 * sd[cont])
+ 140:         s1, l1 = shap_vec(xp), lime_vec(xp, seed=int(rng.integers(1e6)))  # fresh seed: as LIME behaves in practice
+ 141:         for k, a, b in (("SHAP", s0, s1), ("LIME", l0, l1)):
+ 142:             stab[k]["perturb"].append(rank_corr(a, b))
+ 143:             stab[k]["top5"].append(len(topk(a) & topk(b)) / 5)
+ 144: # (b) LIME run-to-run randomness (same input, different seed); SHAP TreeExplainer is deterministic
+ 145: lime_rerun = [rank_corr(lime_vec(x, seed=1), lime_vec(x, seed=2)) for x in sample[:min(30, N_EXPLAIN)]]
+ 146: # (c) model retraining on bootstrap resample: does global ranking hold?
+ 147: boot_corr = []
+ 148: base_rank = np.abs(tree_expl(X_te.iloc[:1000]).values).mean(0)
+ 149: for b in range(3 if FAST else 5):
+ 150:     bi = rng.choice(len(X_tr), len(X_tr), replace=True)
+ 151:     mb = XGBClassifier(**xgb.get_params()).set_params(random_state=b).fit(X_tr.iloc[bi], y_tr.iloc[bi])
+ 152:     boot_corr.append(spearmanr(base_rank, np.abs(shap.TreeExplainer(mb)(X_te.iloc[:1000]).values).mean(0)).correlation)
+ 153: stab_tab = pd.DataFrame([
+ 154:     {"method": k, "perturbation_rank_corr_mean": np.mean(v["perturb"]), "perturbation_rank_corr_std": np.std(v["perturb"]),
+ 155:      "top5_retained_mean": np.mean(v["top5"])} for k, v in stab.items()])
+ 156: stab_tab["same_input_rerun_rank_corr"] = [1.0, np.mean(lime_rerun)]
+ 157: stab_tab["retrain_bootstrap_global_rank_corr"] = [np.mean(boot_corr), np.nan]
+ 158: stab_tab.round(4).to_csv(RES / "04_explanation_stability.csv", index=False)
+ 159: plt.figure(figsize=(6, 4))
+ 160: plt.boxplot([stab["SHAP"]["perturb"], stab["LIME"]["perturb"]], tick_labels=["SHAP", "LIME"])
+ 161: plt.ylabel("Spearman rank corr. (original vs perturbed)"); plt.title("Explanation stability under 1% input noise")
+ 162: plt.tight_layout(); plt.savefig(FIG / "stability_boxplot.png", dpi=150); plt.close("all")
+ 163: 
+ 164: # ---------------------------------------------------------------- 5. fairness & bias
+ 165: groups = pd.DataFrame(index=X_te.index)
+ 166: groups["gender"] = X_te.SEX.map({1: "male", 2: "female"})
+ 167: groups["age_group"] = pd.cut(X_te.AGE, [0, 29, 45, 120], labels=["<30", "30-45", ">45"])
+ 168: # LIMIT_BAL (granted credit) is the dataset's closest proxy for income/wealth
+ 169: groups["credit_limit_group"] = pd.qcut(X_te.LIMIT_BAL, 3, labels=["low", "mid", "high"])
+ 170: yh = xgb.predict(X_te)
+ 171: metrics = {"accuracy": accuracy_score, "selection_rate(pred default)": selection_rate,
+ 172:            "TPR": true_positive_rate, "FPR": false_positive_rate}
+ 173: fair_rows, by_group = [], []
+ 174: sv_all = tree_expl(X_te).values
+ 175: for attr in groups:
+ 176:     mf = MetricFrame(metrics=metrics, y_true=y_te, y_pred=yh, sensitive_features=groups[attr])
+ 177:     t = mf.by_group.reset_index().rename(columns={attr: "group"}); t.insert(0, "attribute", attr)
+ 178:     t["actual_default_rate"] = y_te.groupby(groups[attr], observed=True).mean().values
+ 179:     t["mean_abs_shap_SEX"] = pd.Series(np.abs(sv_all[:, FEATS.index("SEX")])).groupby(groups[attr].values, observed=True).mean().values
+ 180:     t["mean_abs_shap_AGE"] = pd.Series(np.abs(sv_all[:, FEATS.index("AGE")])).groupby(groups[attr].values, observed=True).mean().values
+ 181:     by_group.append(t)
+ 182:     fair_rows.append({"attribute": attr,
+ 183:                       "demographic_parity_diff": demographic_parity_difference(y_te, yh, sensitive_features=groups[attr]),
+ 184:                       "demographic_parity_ratio": demographic_parity_ratio(y_te, yh, sensitive_features=groups[attr]),
+ 185:                       "equalized_odds_diff": equalized_odds_difference(y_te, yh, sensitive_features=groups[attr])})
+ 186: by_group = pd.concat(by_group).round(4); by_group.to_csv(RES / "05_fairness_by_group.csv", index=False)
+ 187: fair = pd.DataFrame(fair_rows).round(4)
+ 188: 
+ 189: # fairness-through-unawareness comparison: retrain XGBoost without SEX and AGE
+ 190: blind = [f for f in FEATS if f not in ("SEX", "AGE")]
+ 191: xgb_b = XGBClassifier(**xgb.get_params()).fit(X_tr[blind], y_tr)
+ 192: yh_b = xgb_b.predict(X_te[blind])
+ 193: fair["dp_diff_without_SEX_AGE"] = [demographic_parity_difference(y_te, yh_b, sensitive_features=groups[a]) for a in groups]
+ 194: fair["eo_diff_without_SEX_AGE"] = [equalized_odds_difference(y_te, yh_b, sensitive_features=groups[a]) for a in groups]
+ 195: fair["auc_full"] = roc_auc_score(y_te, xgb.predict_proba(X_te)[:, 1])
+ 196: fair["auc_without_SEX_AGE"] = roc_auc_score(y_te, xgb_b.predict_proba(X_te[blind])[:, 1])
+ 197: fair.round(4).to_csv(RES / "05_fairness_metrics.csv", index=False)
+ 198: fig, axes = plt.subplots(1, 3, figsize=(12, 3.8))
+ 199: for ax, (attr, t) in zip(axes, by_group.groupby("attribute", sort=False)):
+ 200:     t.set_index("group")[["selection_rate(pred default)", "TPR", "FPR"]].plot.bar(ax=ax, rot=0, legend=ax is axes[0])
+ 201:     ax.set_title(attr); ax.set_ylim(0, 1)
+ 202: plt.tight_layout(); plt.savefig(FIG / "fairness_by_group.png", dpi=150); plt.close("all")
+ 203: 
+ 204: # ---------------------------------------------------------------- 6. counterfactuals
+ 205: # Immutable: SEX, EDUCATION, MARRIAGE, AGE, past repayment status PAY_2..PAY_6, past bills BILL_AMT2..6.
+ 206: ACTIONABLE = ["LIMIT_BAL", "PAY_1", "BILL_AMT1", "PAY_AMT1", "PAY_AMT2", "PAY_AMT3"]
+ 207: train_df = X_tr.assign(DEFAULT=y_tr.values)
+ 208: d = dice_ml.Data(dataframe=train_df, continuous_features=FEATS, outcome_name="DEFAULT")
+ 209: dm = dice_ml.Model(model=xgb, backend="sklearn")
+ 210: dice = dice_ml.Dice(d, dm, method="random")
+ 211: def ranges_for(r):
+ 212:     """Feasible, applicant-specific bounds: limit at most doubled, bill only reduced, repayments within 99th pct."""
+ 213:     pa = {f: [float(r[f]), float(max(r[f], X_tr[f].quantile(0.99)))] for f in ("PAY_AMT1", "PAY_AMT2", "PAY_AMT3")}
+ 214:     return {"PAY_1": [-2, float(min(r.PAY_1, 0)) if r.PAY_1 > 0 else float(r.PAY_1)],
+ 215:             "LIMIT_BAL": [float(r.LIMIT_BAL), float(2 * r.LIMIT_BAL)],
+ 216:             "BILL_AMT1": [float(min(0, r.BILL_AMT1)), float(max(0, r.BILL_AMT1))], **pa}
+ 217: rejected = X_te[xgb.predict(X_te) == 1].sample(N_CF, random_state=SEED)
+ 218: cf_rows, recs = [], []
+ 219: for rid, (ix, row) in enumerate(rejected.iterrows()):
+ 220:     q = row.to_frame().T.astype(X_tr.dtypes.to_dict())
+ 221:     try:
+ 222:         res = dice.generate_counterfactuals(q, total_CFs=3, desired_class=0, features_to_vary=ACTIONABLE,
+ 223:                                             permitted_range=ranges_for(row), random_seed=SEED)
+ 224:         cfs = res.cf_examples_list[0].final_cfs_df
+ 225:     except Exception as e:      # DiCE raises when no valid CF is found inside the permitted ranges
+ 226:         recs.append(f"Applicant {rid}: no feasible counterfactual found ({type(e).__name__})"); continue
+ 227:     if cfs is None or cfs.empty:
+ 228:         recs.append(f"Applicant {rid}: no feasible counterfactual found"); continue
+ 229:     p0 = predict_fn(q)[0, 1]
+ 230:     for j, (_, cf) in enumerate(cfs.iterrows()):
+ 231:         cf_x = cf[FEATS].to_frame().T.astype(X_tr.dtypes.to_dict())
+ 232:         changed = {f: (row[f], cf[f]) for f in ACTIONABLE if not np.isclose(row[f], cf[f])}
+ 233:         p1 = predict_fn(cf_x)[0, 1]
+ 234:         cf_rows.append({"applicant": rid, "cf": j, "p_default_before": round(p0, 3), "p_default_after": round(p1, 3),
+ 235:                         "valid": int(p1 < 0.5), "n_features_changed": len(changed),
+ 236:                         "L1_dist_scaled": round(sum(abs(b - a) / sd[FEATS.index(f)] for f, (a, b) in changed.items()), 3),
+ 237:                         "changes": "; ".join(f"{f}: {a:,.0f} -> {b:,.0f}" for f, (a, b) in changed.items())})
+ 238:         if j == 0:
+ 239:             recs.append(f"Applicant {rid} (P(default)={p0:.2f} -> {p1:.2f}): " +
+ 240:                         "; ".join(f"change {f} from {a:,.0f} to {b:,.0f}" for f, (a, b) in changed.items()))
+ 241: cf_tab = pd.DataFrame(cf_rows); cf_tab.to_csv(RES / "06_counterfactuals.csv", index=False)
+ 242: (RES / "06_recommendations.txt").write_text("\n".join(recs), encoding="utf8")
+ 243: cf_summary = {"applicants": N_CF, "with_valid_cf": int(cf_tab.groupby("applicant").valid.max().sum()) if len(cf_tab) else 0,
+ 244:               "validity": float(cf_tab.valid.mean()) if len(cf_tab) else 0,
+ 245:               "mean_sparsity(features changed)": float(cf_tab.n_features_changed.mean()) if len(cf_tab) else 0,
+ 246:               "mean_scaled_L1_proximity": float(cf_tab.L1_dist_scaled.mean()) if len(cf_tab) else 0}
+ 247: 
+ 248: # ---------------------------------------------------------------- summary
+ 249: summary = {"performance": perf.to_dict("records"), "shap_vs_lime": agree.mean().round(4).to_dict(),
+ 250:            "stability": stab_tab.round(4).to_dict("records"), "fairness": fair.round(4).to_dict("records"),
+ 251:            "counterfactuals": cf_summary}
+ 252: (RES / "summary.json").write_text(json.dumps(summary, indent=2, default=float))
+ 253: print(json.dumps(summary, indent=2, default=float))
+
+hook: PostToolUse
+ succeeded in 1361ms:
+01_dataset_summary.csv
+   1: rows,features,default_rate,train,test
+   2: 30000,23,0.2212,22500,7500
+02_model_performance.csv
+   1: model,accuracy,precision,recall,f1,roc_auc
+   2: Logistic Regression,0.6796,0.3688,0.6305,0.4654,0.7162
+   3: Decision Tree,0.7737,0.4899,0.5582,0.5218,0.7589
+   4: Random Forest,0.7752,0.4933,0.5949,0.5393,0.7768
+   5: XGBoost,0.7601,0.4681,0.6197,0.5333,0.777
+03_global_importance_shap_vs_lime.csv
+   1: feature,mean_abs_shap,mean_abs_lime,shap_rank,lime_rank
+   2: PAY_1,0.50928795,0.02682235317163346,1,5
+   3: LIMIT_BAL,0.2815467,0.04668806397585903,2,3
+   4: BILL_AMT1,0.18247057,0.047733246791231816,3,2
+   5: PAY_AMT2,0.14406696,0.03306686977936863,4,4
+   6: PAY_AMT1,0.12518142,0.05245216215171066,5,1
+   7: PAY_AMT3,0.10550682,0.026342173869059227,6,6
+   8: PAY_2,0.09138353,0.010965238686581131,7,14
+   9: PAY_3,0.08922332,0.014938015932850797,8,10
+  10: PAY_AMT4,0.08251398,0.004000387509365207,9,20
+  11: BILL_AMT3,0.07494613,0.015826117187679845,10,9
+  12: PAY_AMT6,0.06372891,0.013242732101827106,11,12
+  13: PAY_AMT5,0.06355524,0.01845250122332017,12,7
+  14: BILL_AMT2,0.062440068,0.003616715475078723,13,21
+  15: PAY_6,0.058407497,0.004765469854990406,14,19
+  16: MARRIAGE,0.057860903,0.004779071436792907,15,18
+  17: BILL_AMT6,0.053643007,0.01736985791839045,16,8
+  18: BILL_AMT5,0.05355357,0.014761582446417492,17,11
+  19: PAY_5,0.04993517,0.001216115400260201,18,23
+  20: AGE,0.046028804,0.010702012132566753,19,15
+  21: SEX,0.04379572,0.005411494632593859,20,17
+  22: EDUCATION,0.033763453,0.003237906419559602,21,22
+  23: PAY_4,0.031440176,0.008760958154770732,22,16
+  24: BILL_AMT4,0.03029552,0.011616024476941095,23,13
+03_shap_vs_lime_agreement.csv
+   1: ,spearman_rank_corr,top5_jaccard,sign_agreement_top5
+   2: count,100.0,100.0,100.0
+   3: mean,0.4534,0.4312,0.468
+   4: std,0.1671,0.1831,0.2242
+   5: min,-0.0682,0.0,0.0
+   6: 25%,0.331,0.25,0.4
+   7: 50%,0.4768,0.4286,0.4
+   8: 75%,0.5954,0.4286,0.6
+   9: max,0.7747,1.0,1.0
+04_explanation_stability.csv
+   1: method,perturbation_rank_corr_mean,perturbation_rank_corr_std,top5_retained_mean,same_input_rerun_rank_corr,retrain_bootstrap_global_rank_corr
+   2: SHAP,0.869,0.1172,0.847,1.0,0.7682
+   3: LIME,0.9021,0.0322,0.9158,0.9524,
+05_fairness_by_group.csv
+   1: attribute,group,accuracy,selection_rate(pred default),TPR,FPR,actual_default_rate,mean_abs_shap_SEX,mean_abs_shap_AGE
+   2: gender,female,0.7753,0.2723,0.6123,0.1809,0.2119,0.0418,0.0459
+   3: gender,male,0.7372,0.3238,0.6296,0.2297,0.2353,0.0586,0.0486
+   4: age_group,30-45,0.7665,0.2709,0.5901,0.1874,0.2265,0.0409,0.0587
+   5: age_group,<30,0.7634,0.3017,0.6438,0.2015,0.2073,0.052,0.0253
+   6: age_group,>45,0.7338,0.3447,0.654,0.2389,0.2549,0.052,0.0925
+   7: credit_limit_group,high,0.8346,0.1535,0.4621,0.0957,0.2948,0.0458,0.0468
+   8: credit_limit_group,low,0.6899,0.4363,0.7141,0.3202,0.2009,0.054,0.046
+   9: credit_limit_group,mid,0.7651,0.2692,0.5855,0.1897,0.1576,0.0462,0.048
+05_fairness_metrics.csv
+   1: attribute,demographic_parity_diff,demographic_parity_ratio,equalized_odds_diff,dp_diff_without_SEX_AGE,eo_diff_without_SEX_AGE,auc_full,auc_without_SEX_AGE
+   2: gender,0.0515,0.8409,0.0488,0.0297,0.0239,0.777,0.7756
+   3: age_group,0.0738,0.7859,0.0639,0.0482,0.0617,0.777,0.7756
+   4: credit_limit_group,0.2828,0.3518,0.252,0.2816,0.2388,0.777,0.7756
+06_counterfactuals.csv
+   1: applicant,cf,p_default_before,p_default_after,valid,n_features_changed,L1_dist_scaled,changes
+   2: 0,0,0.885,0.378,1,2,7.089,"PAY_1: 2 -> -2; PAY_AMT2: 2,400 -> 74,482"
+   3: 0,1,0.885,0.387,1,2,3.931,"PAY_1: 2 -> 0; PAY_AMT3: 1,000 -> 39,413"
+   4: 0,2,0.885,0.392,1,2,5.068,"PAY_1: 2 -> -1; PAY_AMT2: 2,400 -> 51,384"
+   5: 1,0,0.865,0.364,1,2,5.868,"PAY_1: 2 -> -1; PAY_AMT1: 3,500 -> 55,809"
+   6: 1,1,0.865,0.448,1,2,2.295,"PAY_1: 2 -> 0; PAY_AMT2: 3,300 -> 13,792"
+   7: 1,2,0.865,0.376,1,2,4.837,"PAY_1: 2 -> -1; PAY_AMT2: 3,300 -> 47,547"
+   8: 2,0,0.916,0.454,1,2,4.955,"PAY_1: 2 -> 0; PAY_AMT2: 1,005 -> 65,900"
+   9: 2,1,0.916,0.459,1,2,5.511,"PAY_1: 2 -> -2; PAY_AMT2: 1,005 -> 40,814"
+  10: 2,2,0.916,0.459,1,2,5.398,"PAY_1: 2 -> -2; PAY_AMT2: 1,005 -> 38,509"
+  11: 3,0,0.546,0.364,1,1,3.155,"PAY_AMT3: 799 -> 57,196"
+  12: 3,1,0.546,0.489,1,1,1.443,"BILL_AMT1: 144,397 -> 38,413"
+  13: 3,2,0.546,0.309,1,2,3.105,"LIMIT_BAL: 40,000 -> 55,328; PAY_AMT3: 799 -> 54,193"
+  14: 4,0,0.723,0.386,1,2,4.436,"PAY_AMT1: 3,400 -> 56,395; PAY_AMT2: 1,500 -> 26,038"
+  15: 4,1,0.723,0.47,1,1,3.554,"PAY_AMT2: 1,500 -> 74,194"
+  16: 4,2,0.723,0.47,1,2,3.619,"LIMIT_BAL: 40,000 -> 40,384; PAY_AMT2: 1,500 -> 75,463"
+  17: 5,0,0.628,0.496,1,1,3.215,"PAY_AMT1: 1,700 -> 54,338"
+  18: 5,1,0.628,0.398,1,2,4.331,"PAY_AMT1: 1,700 -> 28,437; PAY_AMT2: 1,632 -> 56,812"
+  19: 5,2,0.628,0.383,1,2,1.204,"PAY_1: 1 -> 0; PAY_AMT1: 1,700 -> 6,826"
+  20: 6,0,0.61,0.395,1,1,1.858,"PAY_AMT2: 4,000 -> 42,000"
+  21: 6,1,0.61,0.473,1,2,2.898,"LIMIT_BAL: 20,000 -> 27,350; PAY_AMT1: 1,700 -> 48,214"
+  22: 6,2,0.61,0.293,1,1,3.279,"PAY_AMT2: 4,000 -> 71,067"
+  23: 7,0,0.856,0.396,1,3,8.019,"PAY_1: 1 -> -1; PAY_AMT1: 3,000 -> 48,420; PAY_AMT2: 0 -> 70,835"
+  24: 7,1,0.856,0.485,1,2,7.124,"PAY_AMT1: 3,000 -> 60,043; PAY_AMT2: 0 -> 74,460"
+  25: 7,2,0.856,0.413,1,3,6.009,"PAY_1: 1 -> 0; PAY_AMT1: 3,000 -> 60,799; PAY_AMT2: 0 -> 32,479"
+  26: 8,0,0.659,0.425,1,1,3.788,"PAY_AMT3: 0 -> 67,728"
+  27: 8,1,0.659,0.475,1,2,2.661,"PAY_1: 1 -> -1; PAY_AMT3: 0 -> 15,708"
+  28: 8,2,0.659,0.38,1,2,0.9,"LIMIT_BAL: 20,000 -> 20,235; PAY_AMT2: 433 -> 18,814"
+  29: 9,0,0.55,0.416,1,2,3.788,"LIMIT_BAL: 150,000 -> 241,007; PAY_AMT1: 390 -> 50,907"
+  30: 9,1,0.55,0.488,1,1,0.744,"PAY_AMT1: 390 -> 12,573"
+  31: 9,2,0.55,0.335,1,2,3.694,"PAY_AMT1: 390 -> 46,155; PAY_AMT2: 390 -> 18,771"
+06_recommendations.txt
+   1: Applicant 0 (P(default)=0.88 -> 0.38): change PAY_1 from 2 to -2; change PAY_AMT2 from 2,400 to 74,482
+   2: Applicant 1 (P(default)=0.86 -> 0.36): change PAY_1 from 2 to -1; change PAY_AMT1 from 3,500 to 55,809
+   3: Applicant 2 (P(default)=0.92 -> 0.45): change PAY_1 from 2 to 0; change PAY_AMT2 from 1,005 to 65,900
+   4: Applicant 3 (P(default)=0.55 -> 0.36): change PAY_AMT3 from 799 to 57,196
+   5: Applicant 4 (P(default)=0.72 -> 0.39): change PAY_AMT1 from 3,400 to 56,395; change PAY_AMT2 from 1,500 to 26,038
+   6: Applicant 5 (P(default)=0.63 -> 0.50): change PAY_AMT1 from 1,700 to 54,338
+   7: Applicant 6 (P(default)=0.61 -> 0.40): change PAY_AMT2 from 4,000 to 42,000
+   8: Applicant 7 (P(default)=0.86 -> 0.40): change PAY_1 from 1 to -1; change PAY_AMT1 from 3,000 to 48,420; change PAY_AMT2 from 0 to 70,835
+   9: Applicant 8 (P(default)=0.66 -> 0.42): change PAY_AMT3 from 0 to 67,728
+  10: Applicant 9 (P(default)=0.55 -> 0.42): change LIMIT_BAL from 150,000 to 241,007; change PAY_AMT1 from 390 to 50,907
+run_log.txt
+   1:               model  accuracy  precision  recall     f1  roc_auc
+   2: Logistic Regression    0.6796     0.3688  0.6305 0.4654   0.7162
+   3:       Decision Tree    0.7737     0.4899  0.5582 0.5218   0.7589
+   4:       Random Forest    0.7752     0.4933  0.5949 0.5393   0.7768
+   5:             XGBoost    0.7601     0.4681  0.6197 0.5333   0.7770
+   6: 
+   7:   0%|          | 0/1 [00:00<?, ?it/s]
+   8: 100%|##########| 1/1 [00:00<00:00,  2.01it/s]
+   9: 100%|##########| 1/1 [00:00<00:00,  2.01it/s]
+  10: 
+  11:   0%|          | 0/1 [00:00<?, ?it/s]
+  12: 100%|##########| 1/1 [00:00<00:00,  1.85it/s]
+  13: 100%|##########| 1/1 [00:00<00:00,  1.85it/s]
+  14: 
+  15:   0%|          | 0/1 [00:00<?, ?it/s]
+  16: 100%|##########| 1/1 [00:00<00:00,  2.13it/s]
+  17: 100%|##########| 1/1 [00:00<00:00,  2.13it/s]
+  18: 
+  19:   0%|          | 0/1 [00:00<?, ?it/s]
+  20: 100%|##########| 1/1 [01:27<00:00, 87.24s/it]
+  21: 100%|##########| 1/1 [01:27<00:00, 87.24s/it]
+  22: 
+  23:   0%|          | 0/1 [00:00<?, ?it/s]
+  24: 100%|##########| 1/1 [00:03<00:00,  3.77s/it]
+  25: 100%|##########| 1/1 [00:03<00:00,  3.77s/it]
+  26: 
+  27:   0%|          | 0/1 [00:00<?, ?it/s]
+  28: 100%|##########| 1/1 [00:00<00:00,  2.09it/s]
+  29: 100%|##########| 1/1 [00:00<00:00,  2.09it/s]
+  30: 
+  31:   0%|          | 0/1 [00:00<?, ?it/s]
+  32: 100%|##########| 1/1 [01:03<00:00, 63.11s/it]
+  33: 100%|##########| 1/1 [01:03<00:00, 63.12s/it]
+  34: 
+  35:   0%|          | 0/1 [00:00<?, ?it/s]
+  36: 100%|##########| 1/1 [00:00<00:00,  1.75it/s]
+  37: 100%|##########| 1/1 [00:00<00:00,  1.75it/s]
+  38: 
+  39:   0%|          | 0/1 [00:00<?, ?it/s]
+  40: 100%|##########| 1/1 [00:02<00:00,  2.46s/it]
+  41: 100%|##########| 1/1 [00:02<00:00,  2.46s/it]
+  42: 
+  43:   0%|          | 0/1 [00:00<?, ?it/s]
+  44: 100%|##########| 1/1 [00:00<00:00,  2.10it/s]
+  45: 100%|##########| 1/1 [00:00<00:00,  2.10it/s]
+  46: {
+  47:   "performance": [
+  48:     {
+  49:       "model": "Logistic Regression",
+  50:       "accuracy": 0.6796,
+  51:       "precision": 0.3688,
+  52:       "recall": 0.6305,
+  53:       "f1": 0.4654,
+  54:       "roc_auc": 0.7162
+  55:     },
+  56:     {
+  57:       "model": "Decision Tree",
+  58:       "accuracy": 0.7737,
+  59:       "precision": 0.4899,
+  60:       "recall": 0.5582,
+  61:       "f1": 0.5218,
+  62:       "roc_auc": 0.7589
+  63:     },
+  64:     {
+  65:       "model": "Random Forest",
+  66:       "accuracy": 0.7752,
+  67:       "precision": 0.4933,
+  68:       "recall": 0.5949,
+  69:       "f1": 0.5393,
+  70:       "roc_auc": 0.7768
+  71:     },
+  72:     {
+  73:       "model": "XGBoost",
+  74:       "accuracy": 0.7601,
+  75:       "precision": 0.4681,
+  76:       "recall": 0.6197,
+  77:       "f1": 0.5333,
+  78:       "roc_auc": 0.777
+  79:     }
+  80:   ],
+  81:   "shap_vs_lime": {
+  82:     "spearman_rank_corr": 0.4534,
+  83:     "top5_jaccard": 0.4312,
+  84:     "sign_agreement_top5": 0.468
+  85:   },
+  86:   "stability": [
+  87:     {
+  88:       "method": "SHAP",
+  89:       "perturbation_rank_corr_mean": 0.869,
+  90:       "perturbation_rank_corr_std": 0.1172,
+  91:       "top5_retained_mean": 0.847,
+  92:       "same_input_rerun_rank_corr": 1.0,
+  93:       "retrain_bootstrap_global_rank_corr": 0.7682
+  94:     },
+  95:     {
+  96:       "method": "LIME",
+  97:       "perturbation_rank_corr_mean": 0.9021,
+  98:       "perturbation_rank_corr_std": 0.0322,
+  99:       "top5_retained_mean": 0.9158,
+ 100:       "same_input_rerun_rank_corr": 0.9524,
+ 101:       "retrain_bootstrap_global_rank_corr": NaN
+ 102:     }
+ 103:   ],
+ 104:   "fairness": [
+ 105:     {
+ 106:       "attribute": "gender",
+ 107:       "demographic_parity_diff": 0.0515,
+ 108:       "demographic_parity_ratio": 0.8409,
+ 109:       "equalized_odds_diff": 0.0488,
+ 110:       "dp_diff_without_SEX_AGE": 0.0297,
+ 111:       "eo_diff_without_SEX_AGE": 0.0239,
+ 112:       "auc_full": 0.777,
+ 113:       "auc_without_SEX_AGE": 0.7756
+ 114:     },
+ 115:     {
+ 116:       "attribute": "age_group",
+ 117:       "demographic_parity_diff": 0.0738,
+ 118:       "demographic_parity_ratio": 0.7859,
+ 119:       "equalized_odds_diff": 0.0639,
+ 120:       "dp_diff_without_SEX_AGE": 0.0482,
+ 121:       "eo_diff_without_SEX_AGE": 0.0617,
+ 122:       "auc_full": 0.777,
+ 123:       "auc_without_SEX_AGE": 0.7756
+ 124:     },
+ 125:     {
+ 126:       "attribute": "credit_limit_group",
+ 127:       "demographic_parity_diff": 0.2828,
+ 128:       "demographic_parity_ratio": 0.3518,
+ 129:       "equalized_odds_diff": 0.252,
+ 130:       "dp_diff_without_SEX_AGE": 0.2816,
+ 131:       "eo_diff_without_SEX_AGE": 0.2388,
+ 132:       "auc_full": 0.777,
+ 133:       "auc_without_SEX_AGE": 0.7756
+ 134:     }
+ 135:   ],
+ 136:   "counterfactuals": {
+ 137:     "applicants": 10,
+ 138:     "with_valid_cf": 10,
+ 139:     "validity": 1.0,
+ 140:     "mean_sparsity(features changed)": 1.8,
+ 141:     "mean_scaled_L1_proximity": 3.925866666666667
+ 142:   }
+ 143: }
+summary.json
+   1: {
+   2:   "performance": [
+   3:     {
+   4:       "model": "Logistic Regression",
+   5:       "accuracy": 0.6796,
+   6:       "precision": 0.3688,
+   7:       "recall": 0.6305,
+   8:       "f1": 0.4654,
+   9:       "roc_auc": 0.7162
+  10:     },
+  11:     {
+  12:       "model": "Decision Tree",
+  13:       "accuracy": 0.7737,
+  14:       "precision": 0.4899,
+  15:       "recall": 0.5582,
+  16:       "f1": 0.5218,
+  17:       "roc_auc": 0.7589
+  18:     },
+  19:     {
+  20:       "model": "Random Forest",
+  21:       "accuracy": 0.7752,
+  22:       "precision": 0.4933,
+  23:       "recall": 0.5949,
+  24:       "f1": 0.5393,
+  25:       "roc_auc": 0.7768
+  26:     },
+  27:     {
+  28:       "model": "XGBoost",
+  29:       "accuracy": 0.7601,
+  30:       "precision": 0.4681,
+  31:       "recall": 0.6197,
+  32:       "f1": 0.5333,
+  33:       "roc_auc": 0.777
+  34:     }
+  35:   ],
+  36:   "shap_vs_lime": {
+  37:     "spearman_rank_corr": 0.4534,
+  38:     "top5_jaccard": 0.4312,
+  39:     "sign_agreement_top5": 0.468
+  40:   },
+  41:   "stability": [
+  42:     {
+  43:       "method": "SHAP",
+  44:       "perturbation_rank_corr_mean": 0.869,
+  45:       "perturbation_rank_corr_std": 0.1172,
+  46:       "top5_retained_mean": 0.847,
+  47:       "same_input_rerun_rank_corr": 1.0,
+  48:       "retrain_bootstrap_global_rank_corr": 0.7682
+  49:     },
+  50:     {
+  51:       "method": "LIME",
+  52:       "perturbation_rank_corr_mean": 0.9021,
+  53:       "perturbation_rank_corr_std": 0.0322,
+  54:       "top5_retained_mean": 0.9158,
+  55:       "same_input_rerun_rank_corr": 0.9524,
+  56:       "retrain_bootstrap_global_rank_corr": NaN
+  57:     }
+  58:   ],
+  59:   "fairness": [
+  60:     {
+  61:       "attribute": "gender",
+  62:       "demographic_parity_diff": 0.0515,
+  63:       "demographic_parity_ratio": 0.8409,
+  64:       "equalized_odds_diff": 0.0488,
+  65:       "dp_diff_without_SEX_AGE": 0.0297,
+  66:       "eo_diff_without_SEX_AGE": 0.0239,
+  67:       "auc_full": 0.777,
+  68:       "auc_without_SEX_AGE": 0.7756
+  69:     },
+  70:     {
+  71:       "attribute": "age_group",
+  72:       "demographic_parity_diff": 0.0738,
+  73:       "demographic_parity_ratio": 0.7859,
+  74:       "equalized_odds_diff": 0.0639,
+  75:       "dp_diff_without_SEX_AGE": 0.0482,
+  76:       "eo_diff_without_SEX_AGE": 0.0617,
+  77:       "auc_full": 0.777,
+  78:       "auc_without_SEX_AGE": 0.7756
+  79:     },
+  80:     {
+  81:       "attribute": "credit_limit_group",
+  82:       "demographic_parity_diff": 0.2828,
+  83:       "demographic_parity_ratio": 0.3518,
+  84:       "equalized_odds_diff": 0.252,
+  85:       "dp_diff_without_SEX_AGE": 0.2816,
+  86:       "eo_diff_without_SEX_AGE": 0.2388,
+  87:       "auc_full": 0.777,
+  88:       "auc_without_SEX_AGE": 0.7756
+  89:     }
+  90:   ],
+  91:   "counterfactuals": {
+  92:     "applicants": 10,
+  93:     "with_valid_cf": 10,
+  94:     "validity": 1.0,
+  95:     "mean_sparsity(features changed)": 1.8,
+  96:     "mean_scaled_L1_proximity": 3.925866666666667
+  97:   }
+  98: }
+
+hook: PostToolUse
+ succeeded in 1377ms:
+README.md
+   1: # Fair and Explainable AI for Financial Risk Management: SHAP, LIME and Counterfactual Analysis
+   2: 
+   3: Final-year project. It extends Chang et al. (2025), *Prediction of bank credit worthiness through credit risk analysis: an explainable machine learning study*, Annals of Operations Research 354:247â€“271. It implements "Flowchart 2: Proposed Framework".
+   4: 
+   5: ## Dataset
+   6: UCI *Default of Credit Card Clients* (Taiwan, 2005): 30,000 clients, 23 features, 22.1% default rate. This is the same 30,000-record data used in the base paper (Kaggle mirror `praveengovi/credit-risk-classification-dataset`).
+   7: File: `data/credit_default.csv`. Source: https://archive.ics.uci.edu/dataset/350
+   8: 
+   9: ## Run
+  10: ```
+  11: py -3.13 -m venv .venv
+  12: .venv\Scripts\python -m pip install -r requirements.txt
+  13: .venv\Scripts\python run_all.py          # full run, about 5-10 min
+  14: .venv\Scripts\python run_all.py --fast   # quick check
+  15: ```
+  16: Outputs: `results/*.csv`, `results/summary.json`, `results/06_recommendations.txt`, `figures/*.png`.
+  17: 
+  18: ## Pipeline (run_all.py)
+  19: | Step | What | Output |
+  20: |---|---|---|
+  21: | 1 Preprocessing | Clean undocumented EDUCATION/MARRIAGE codes, stratified 75/25 split, class-imbalance weighting | `01_dataset_summary.csv` |
+  22: | 2 Models | Logistic Regression, Decision Tree, Random Forest, XGBoost; accuracy, precision, recall, F1, ROC-AUC | `02_model_performance.csv` |
+  23: | 3 SHAP vs LIME | Global + local explanations of XGBoost; rank correlation, top-5 overlap, sign agreement on 100 test cases | `03_*.csv`, `shap_*.png`, `lime_local_example.png`, `shap_vs_lime_global.png` |
+  24: | 4 Stability | (a) 1% Gaussian input noise Ã—10 per case, (b) LIME re-runs with new seeds, (c) SHAP global ranking after bootstrap retraining | `04_explanation_stability.csv`, `stability_boxplot.png` |
+  25: | 5 Fairness | Gender, age group (<30, 30-45, >45), credit-limit tercile (income proxy); per-group accuracy/TPR/FPR, demographic parity, equalized odds; SHAP weight of SEX/AGE per group; comparison with a model trained without SEX and AGE | `05_*.csv`, `fairness_by_group.png` |
+  26: | 6 Counterfactuals | DiCE on 10 rejected applicants; only actionable features change (current repayment status, repayments, current bill, credit limit up to 2Ã—); validity, sparsity, proximity | `06_counterfactuals.csv`, `06_recommendations.txt` |
+  27: 
+  28: ## Key results (seed 42)
+  29: **Model performance (test set, 7,500 clients)**
+  30: 
+  31: | Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
+  32: |---|---|---|---|---|---|
+  33: | Logistic Regression | 0.680 | 0.369 | 0.631 | 0.465 | 0.716 |
+  34: | Decision Tree | 0.774 | 0.490 | 0.558 | 0.522 | 0.759 |
+  35: | Random Forest | 0.775 | 0.493 | 0.595 | 0.539 | 0.777 |
+  36: | XGBoost | 0.760 | 0.468 | 0.620 | 0.533 | 0.777 |
+  37: 
+  38: **SHAP vs LIME agreement:** mean Spearman rank correlation 0.45. Top-5 Jaccard overlap 0.43. Sign agreement on SHAP's top-5 features 0.47. The two methods agree only moderately. Both rank LIMIT_BAL, BILL_AMT1, PAY_AMT1/2 high. SHAP ranks current repayment status PAY_1 first, but LIME ranks it 5th.
+  39: 
+  40: **Stability**
+  41: 
+  42: | | Rank corr. under 1% noise | Top-5 retained | Same-input re-run | Bootstrap retrain (global) |
+  43: |---|---|---|---|---|
+  44: | SHAP | 0.869 | 0.847 | 1.000 (deterministic) | 0.768 |
+  45: | LIME | 0.902 | 0.916 | 0.952 | â€“ |
+  46: 
+  47: **Fairness (XGBoost)**
+  48: 
+  49: | Attribute | DP diff | DP ratio | EO diff | DP diff without SEX/AGE | EO diff without SEX/AGE |
+  50: |---|---|---|---|---|---|
+  51: | Gender | 0.052 | 0.84 | 0.049 | 0.030 | 0.024 |
+  52: | Age group | 0.074 | 0.79 | 0.064 | 0.048 | 0.062 |
+  53: | Credit-limit group | 0.283 | 0.35 | 0.252 | 0.282 | 0.239 |
+  54: 
+  55: Removing SEX and AGE lowers the gender and age gaps. ROC-AUC drops only from 0.777 to 0.776. The large credit-limit gap stays, because credit limit is a strong legitimate risk signal and a wealth proxy. Disparity by wealth is the main fairness finding.
+  56: 
+  57: **Counterfactuals:** valid counterfactuals were found for 10 of 10 rejected applicants. Validity 100%, mean 1.8 features changed. Typical advice: clear the current overdue status (PAY_1 â†’ paid on time) and raise the next repayment amount.
+  58: 
+  59: ## Limitations
+  60: - LIMIT_BAL is a proxy for income. The dataset has no income field.
+  61: - Counterfactual repayment amounts can be large relative to the applicant's history. Tighter bounds or cost weights would make them more realistic.
+  62: - Single dataset and single seed. Repeat with several seeds for confidence intervals.
+notes/chapter2.txt
+   1: Fair and Explainable AI for Financial Risk
+   2: Management: A Comparative Analysis of
+   3: SHAP, LIME, and Counterfactual
+   4: Explanations
+   5:  Oct 30, 2026  Â·  @Chhavi Tiwari
+   6: Abstract
+   7: Machine learning models predict credit risk well, but their black box nature makes it hard
+   8: for lenders, regulators and applicants to see why a loan is approved or rejected.
+   9: Explanation methods such as SHAP and LIME are widely used to close that gap, yet they
+  10: are rarely tested for stability or fairness, and they seldom tell an applicant what could
+  11: change the outcome. This paper proposes a fair and explainable AI framework for
+  12: financial risk management that extends an XGBoost based credit risk prediction study on
+  13: bank loan data. The framework compares SHAP and LIME for global and local
+  14: explanations, measures how stable their feature attributions stay under small input
+  15: changes, resampling and model retraining, and checks whether predictions and
+  16: attributions differ across income and age groups using standard fairness metrics. It then
+  17: generates counterfactual explanations that show feasible feature changes capable of
+  18: producing a different decision. Predictive quality is reported with accuracy, precision,
+  19: recall, F1 score and ROC AUC, so that performance, explanation quality, stability, fairness
+  20: and actionability are judged together in one setting. The expected outcome is a decision
+  21: support framework that explains what risk decision is made, why it is made, how reliable
+  22: the explanation is, whether group level gaps exist, and what could change the result.
+  23: Index Terms: Explainable AI, credit risk, SHAP, LIME, counterfactual explanations,
+  24: fairness, explanation stability
+  25: I. Introduction
+  26: Banks and lenders now rely on machine learning to decide who gets credit and on what
+  27: terms. White box models are easy to read but often fall short on performance, while black
+  28: box models usually deliver it [1]. The price is that the reasoning behind a single approval or
+  29: rejection is hard to see. When an application is rejected, the applicant, the loan officer
+  30: and the regulator all want to know why, and a bare risk score does not answer that. In
+  31: Europe this is more than a courtesy, since the GDPR gives people affected by automated
+  32: Chapter 2: Literature Review â€” Fair and Explainable AI for Credit Risk
+  33: Page 1 of 8decisions a claim to meaningful information about the logic involved [2], [3]. Surveys of
+  34: financial explainable AI describe the tension between predictive power and
+  35: interpretability as one of the most debated issues in the field [1].
+  36: Post hoc explanation methods have become the usual response. SHAP assigns each
+  37: feature a contribution to a prediction using Shapley values from cooperative game theory
+  38: [4], and LIME fits a simple local surrogate model around the instance being explained [5].
+  39: Both are model agnostic, so they can sit on top of whichever classifier performs best. In
+  40: credit risk they are now routine: recent studies pair them with logistic regression, random
+  41: forests, XGBoost and LightGBM to explain default and creditworthiness predictions [6],
+  42: [7], [8], [9]. The base study for this work, Chang et al. [10], compares several classifiers on
+  43: a recent bank loan default dataset, evaluates them with accuracy, precision, recall, F1
+  44: score and ROC AUC, and uses feature importance analysis to show which variables drive
+  45: creditworthiness predictions. A wider review of XAI applications also finds SHAP and
+  46: LIME to be the most common techniques, with SHAP preferred for its stability and
+  47: mathematical guarantees [11].
+  48: Explanations alone are not enough, though, and two problems keep coming up. The first is
+  49: stability. An explanation is only useful if it stays roughly the same when the input or the
+  50: model changes a little. LIME can give inconsistent explanations when the model behaves
+  51: in a complex way or the perturbation settings are poorly chosen [11], and a study of 100
+  52: XGBoost models on credit card default data found that SHAP stability varies with how
+  53: important a feature is [12]. Kernel SHAP also assumes independent features, which fits
+  54: badly with credit data where income and credit history move together [3]. The second
+  55: problem is fairness. An accurate model can still treat groups differently. Recent work in
+  56: credit scoring examines SHAP based fairness checks across demographic groups [13] and
+  57: proposes fairness measures built on Shapley Lorenz values [14]. Explanations can also be
+  58: manipulated: Slack et al. showed that LIME and SHAP can be fooled into hiding a biased
+  59: model behind harmless looking features [15], which weakens audits that rely on
+  60: explanations alone [3].
+  61: A third gap is that an explanation rarely tells an applicant what to do next. Counterfactual
+  62: explanations address this by showing the smallest feasible change that would flip a
+  63: decision, and they have been applied to bank failure, bankruptcy and credit scoring stress
+  64: testing [16], [17], [18]. Each of these strands has been studied, but mostly one at a time.
+  65: The stability study above looks at SHAP only, fairness work tends to focus on outcomes
+  66: rather than on how explanations differ between groups, and counterfactual work usually
+  67: sits apart from the SHAP and LIME comparison. To our knowledge, few studies evaluate
+  68: prediction quality, explanation quality, stability, group fairness and counterfactual
+  69: actionability together in one common experimental setting. The lack of shared evaluation
+  70: standards makes this harder, because results from different studies are difficult to
+  71: compare [3], [11].
+  72: Chapter 2: Literature Review â€” Fair and Explainable AI for Credit Risk
+  73: Page 2 of 8This paper proposes a fair and explainable AI framework for financial risk management
+  74: that builds on Chang et al. [10] and extends their credit risk prediction approach with
+  75: XGBoost as the main model. We do not claim that SHAP, LIME, fairness analysis, stability
+  76: testing or counterfactuals are new on their own. The contribution is evaluating them
+  77: together. Specifically, this paper makes the following contributions:
+  78: 1. A comparison of SHAP and LIME in one financial risk setting, covering attribution
+  79: agreement, explanation quality and computational behavior.
+  80: 2. A stability analysis of both methods under small input perturbations, resampling and
+  81: model retraining.
+  82: 3. A fairness and bias analysis across income and age groups that looks at both
+  83: predictions and feature attributions.
+  84: 4. Counterfactual explanations that show feasible, sparse feature changes leading to a
+  85: different decision.
+  86: 5. An integrated framework that reports predictive performance, explanation quality,
+  87: stability, fairness and actionability in one pipeline.
+  88: II. Literature Review
+  89: A. Overview
+  90: This section reviews 20 studies on explainable credit risk modelling, published between
+  91: 2016 and 2026. They are grouped into five strands: the base study [10], ML and XAI for
+  92: credit risk, explanation stability, fairness, and counterfactual explanations. Table I
+  93: summarises each study. Subsection C compares the studies and identifies what remains
+  94: open.
+  95: B. Comparative Review of Existing Studies
+  96: TABLE I. Comparative summary of reviewed studies
+  97: No. Author & Year Paper Title Methodology /
+  98: Algorithms
+  99: Technologies
+ 100: Used
+ 101: Advantages Limitations Research Gap
+ 102: 1 Chang et al.,
+ 103: 2025 [10]
+ 104: (base)
+ 105: Prediction of bank
+ 106: credit worthiness
+ 107: through credit
+ 108: risk analysis: an
+ 109: explainable ML
+ 110: study
+ 111: LR, DT, RF,
+ 112: AdaBoost,
+ 113: Gradient
+ 114: Boosting; random
+ 115: oversampling;
+ 116: threshold tuning
+ 117: Model feature
+ 118: importance;
+ 119: 30,000-record
+ 120: loan default
+ 121: data
+ 122: GB best (82.49%
+ 123: accuracy); key
+ 124: drivers PAY_0,
+ 125: PAY_2
+ 126: Feature
+ 127: importance
+ 128: only; modest
+ 129: ROC-AUC
+ 130: No SHAP/LIME,
+ 131: stability, fairness
+ 132: or counterfactuals
+ 133: 2 Bussmann et
+ 134: al., 2021 [19]
+ 135: Explainable
+ 136: machine learning
+ 137: in credit risk
+ 138: management
+ 139: XGBoost;
+ 140: clustering of
+ 141: Shapley
+ 142: explanations
+ 143: SHAP; ~15,000
+ 144: European SMEs
+ 145: Groups borrowers
+ 146: by explanation
+ 147: similarity
+ 148: SHAP only Robustness and
+ 149: fairness untested
+ 150: 3 Misheva et al.,
+ 151: 2021 [20]
+ 152: Explainable AI in
+ 153: credit risk
+ 154: management
+ 155: ML scorers with
+ 156: local and global
+ 157: explanations
+ 158: LIME, SHAP;
+ 159: Lending Club
+ 160: Explanations
+ 161: match financial
+ 162: theory
+ 163: Agreement
+ 164: judged
+ 165: qualitatively
+ 166: No measured
+ 167: SHAPâ€“LIME
+ 168: agreement
+ 169: Chapter 2: Literature Review â€” Fair and Explainable AI for Credit Risk
+ 170: Page 3 of 8No. Author & Year Paper Title Methodology /
+ 171: Algorithms
+ 172: Technologies
+ 173: Used
+ 174: Advantages Limitations Research Gap
+ 175: 4 Moscato et al.,
+ 176: 2021 [21]
+ 177: A benchmark of
+ 178: machine learning
+ 179: approaches for
+ 180: credit score
+ 181: prediction
+ 182: Classifiers with
+ 183: balancing;
+ 184: explainer
+ 185: comparison
+ 186: LIME, Anchors,
+ 187: SHAP, BEEF,
+ 188: LORE
+ 189: Broad benchmark
+ 190: of models and
+ 191: explainers
+ 192: Mostly
+ 193: qualitative
+ 194: comparison
+ 195: No stability or
+ 196: fairness metrics
+ 197: 5 Nallakaruppan
+ 198: et al., 2024 [9]
+ 199: An explainable AI
+ 200: framework for
+ 201: credit evaluation
+ 202: and analysis
+ 203: Random Forest
+ 204: framework
+ 205: LIME, SHAP Accuracy 0.998 No robustness
+ 206: check
+ 207: No stability,
+ 208: fairness or
+ 209: recourse
+ 210: 6 Nallakaruppan
+ 211: et al., 2024 [8]
+ 212: Credit risk
+ 213: assessment and
+ 214: financial decision
+ 215: support using XAI
+ 216: Decision Tree,
+ 217: Random Forest
+ 218: LIME, SHAP;
+ 219: P2P lending
+ 220: RF accuracy 0.93,
+ 221: stable on larger
+ 222: data
+ 223: Fairness not
+ 224: measured
+ 225: No group fairness
+ 226: metrics
+ 227: 7 Nwafor et al.,
+ 228: 2024 [22]
+ 229: Enhancing
+ 230: transparency and
+ 231: fairness in
+ 232: automated credit
+ 233: decisions
+ 234: 1D-CNN +
+ 235: XGBoost stacked
+ 236: hybrid
+ 237: SHAP; Lending
+ 238: Club
+ 239: 96% accuracy; fair
+ 240: after removing
+ 241: age, gender
+ 242: Proxy bias
+ 243: untested
+ 244: No formal fairness
+ 245: metrics
+ 246: 8 Li et al., 2025
+ 247: [7]
+ 248: Explainable AI
+ 249: based LightGBM
+ 250: prediction model
+ 251: to predict default
+ 252: borrower
+ 253: LightGBM
+ 254: classifier
+ 255: LIME, SHAP;
+ 256: Lending Club
+ 257: 0.87 accuracy Methods not
+ 258: compared
+ 259: No agreement or
+ 260: stability test
+ 261: 9 Rambauli et al.,
+ 262: 2026 [6]
+ 263: Application of XAI
+ 264: and uncertainty
+ 265: quantification in
+ 266: credit risk
+ 267: assessment
+ 268: LR, RF, XGBoost;
+ 269: predictive
+ 270: entropy,
+ 271: calibration
+ 272: Kernel SHAP,
+ 273: LIME, SMOTE;
+ 274: HMEQ
+ 275: AUC â‰ˆ 0.999; flags
+ 276: uncertain cases
+ 277: One dataset Fairness and
+ 278: stability untested
+ 279: 10 Visani et al.,
+ 280: 2022 [23]
+ 281: Statistical stability
+ 282: indices for LIME
+ 283: Stability indices
+ 284: over repeated
+ 285: LIME runs
+ 286: LIME; gradient
+ 287: boosting
+ 288: Quantifies LIME
+ 289: randomness
+ 290: LIME only No SHAPâ€“LIME
+ 291: stability
+ 292: comparison
+ 293: 11 Lin & Wang,
+ 294: 2025 [12]
+ 295: SHAP stability in
+ 296: credit risk
+ 297: management
+ 298: 100 XGBoost
+ 299: models, varied
+ 300: seeds; Kendall's
+ 301: W
+ 302: TreeSHAP; UCI
+ 303: credit card
+ 304: data
+ 305: Mid-ranked
+ 306: features unstable
+ 307: (W â‰ˆ 0.34)
+ 308: Seed variation
+ 309: only; SHAP
+ 310: only
+ 311: No perturbation
+ 312: or resampling
+ 313: tests
+ 314: 12 Slack et al.,
+ 315: 2020 [15]
+ 316: Fooling LIME and
+ 317: SHAP
+ 318: Adversarial
+ 319: scaffolding
+ 320: classifier
+ 321: LIME, SHAP;
+ 322: German Credit
+ 323: Shows biased
+ 324: models can be
+ 325: hidden
+ 326: Attack only,
+ 327: no defence
+ 328: Audits need
+ 329: separate fairness
+ 330: checks
+ 331: 13 Kozodoi et al.,
+ 332: 2022 [24]
+ 333: Fairness in credit
+ 334: scoring:
+ 335: assessment,
+ 336: implementation
+ 337: and profit
+ 338: implications
+ 339: Fairness criteria;
+ 340: pre-, in-, post-
+ 341: processing
+ 342: Seven credit
+ 343: datasets
+ 344: Fairness at
+ 345: modest profit cost
+ 346: Outcome-
+ 347: level only
+ 348: Attributions not
+ 349: examined
+ 350: 14 Chen et al.,
+ 351: 2024 [14]
+ 352: Measuring
+ 353: fairness in credit
+ 354: ratings
+ 355: Shapleyâ€“Lorenz
+ 356: values compared
+ 357: across groups
+ 358: ~20,000
+ 359: European SMEs
+ 360: Links
+ 361: explainability and
+ 362: fairness
+ 363: Firm-level
+ 364: data only
+ 365: Untested on
+ 366: consumer age,
+ 367: income groups
+ 368: 15 Kumar et al.,
+ 369: 2025 [13]
+ 370: Assessing
+ 371: fairness and
+ 372: transparency in
+ 373: credit scoring
+ 374: using XAI
+ 375: XGBoost,
+ 376: LightGBM, RF
+ 377: SHAP; Lending
+ 378: Club
+ 379: SHAP-based
+ 380: fairness review
+ 381: SHAP only No LIME or
+ 382: counterfactuals
+ 383: 16 Mothilal et al.,
+ 384: 2020 [25]
+ 385: Explaining ML
+ 386: classifiers
+ 387: through diverse
+ 388: counterfactual
+ 389: explanations
+ 390: Diverse, feasible
+ 391: counterfactual
+ 392: generation
+ 393: DiCE Several options
+ 394: per applicant
+ 395: Depends on
+ 396: constraint
+ 397: choice
+ 398: Not tested for
+ 399: stability or
+ 400: fairness
+ 401: 17 Bueff et al.,
+ 402: 2022 [18]
+ 403: ML
+ 404: interpretability for
+ 405: stress scenario
+ 406: generation in
+ 407: credit scoring
+ 408: based on
+ 409: counterfactuals
+ 410: Counterfactual
+ 411: measure; LR vs
+ 412: gradient boosting
+ 413: UK personal
+ 414: loans
+ 415: Captures decision
+ 416: boundary beyond
+ 417: AUC
+ 418: Model
+ 419: robustness
+ 420: focus
+ 421: Not linked to
+ 422: SHAP/LIME
+ 423: Chapter 2: Literature Review â€” Fair and Explainable AI for Credit Risk
+ 424: Page 4 of 8C. Critical Analysis and Comparison
+ 425: Predictive models. Tree ensembles such as gradient boosting, random forest, XGBoost
+ 426: and LightGBM outperform logistic regression in nearly every study [6]â€“[10], [22].
+ 427: Reported accuracy depends heavily on the dataset. Near-perfect results on HMEQ [6]
+ 428: contrast with the modest ROC-AUC on the 30,000-record default data used in [10] and
+ 429: [12]. Class imbalance is handled inconsistently, using oversampling [10], SMOTE [6] or
+ 430: cost-sensitive learning [16], and the choice also affects explanation quality [16]. This
+ 431: supports reporting accuracy, precision, recall, F1 and ROC-AUC together.
+ 432: Explanation methods. SHAP is the most widely used method because of its axiomatic
+ 433: basis [4] and its local and global coverage [13], [14], [19]. LIME is used mainly for case-level
+ 434: reasons [7]â€“[9], [20]. Several studies apply both [6]â€“[9], [20], but treat them as
+ 435: complementary views and do not measure how far their attributions agree. The base
+ 436: study [10] relies on model feature importance, which gives no applicant-level explanation.
+ 437: Stability and fairness. Stability is measured for one method at a time: LIME under
+ 438: sampling noise [23], or SHAP across random seeds [12]. No study tests both methods
+ 439: under input perturbation, resampling and retraining. Fairness research is mature at the
+ 440: outcome level [24], but links between fairness and explanations are recent and limited to
+ 441: SHAP [13], [14]. Removing sensitive attributes [22] does not rule out proxy bias, and
+ 442: explanations alone can hide a biased model [15].
+ 443: Counterfactuals. Counterfactual methods now produce diverse, feasible and sparse
+ 444: changes [16], [17], [25] and support credit stress testing [18]. However, they are evaluated
+ 445: separately from SHAP and LIME, and none tests whether recourse differs across
+ 446: demographic groups.
+ 447: TABLE II. Coverage of evaluation dimensions ( âœ“  addressed, â—  partly, â€“ not addressed)
+ 448: No. Author & Year Paper Title Methodology /
+ 449: Algorithms
+ 450: Technologies
+ 451: Used
+ 452: Advantages Limitations Research Gap
+ 453: 18 Cho & Shin,
+ 454: 2023 [17]
+ 455: Feature-weighted
+ 456: counterfactual-
+ 457: based explanation
+ 458: for bankruptcy
+ 459: prediction
+ 460: Genetic
+ 461: algorithm,
+ 462: importance-
+ 463: weighted
+ 464: Feature
+ 465: importance
+ 466: Sparse, relevant
+ 467: counterfactuals
+ 468: Corporate
+ 469: data only
+ 470: Fairness not
+ 471: assessed
+ 472: 19 Gunonu et al.,
+ 473: 2026 [16]
+ 474: Explainable bank
+ 475: failure prediction
+ 476: models:
+ 477: counterfactual
+ 478: explanations
+ 479: WhatIf, Multi-
+ 480: Objective, NICE;
+ 481: SMOTE, cost-
+ 482: sensitive
+ 483: US bank data NICE gave best
+ 484: counterfactuals
+ 485: Varies with
+ 486: balancing
+ 487: method
+ 488: No SHAP/LIME or
+ 489: fairness
+ 490: 20 Yeo et al., 2025
+ 491: [1]
+ 492: A comprehensive
+ 493: review on
+ 494: financial
+ 495: explainable AI
+ 496: Systematic
+ 497: review
+ 498: Literature
+ 499: survey
+ 500: FinXAI taxonomy Review only Calls for
+ 501: evaluation
+ 502: standards
+ 503: Chapter 2: Literature Review â€” Fair and Explainable AI for Credit Risk
+ 504: Page 5 of 8D. Summary
+ 505: Tree ensembles explained with SHAP or LIME are now established practice in credit risk.
+ 506: Stability, fairness and counterfactual actionability have each been studied, but separately
+ 507: and on different datasets, so results are hard to compare [1], [3], [11]. No reviewed study
+ 508: covers more than four of the seven dimensions in Table II. The proposed framework
+ 509: extends the base study [10] by evaluating all seven together for the same XGBoost model
+ 510: and dataset.
+ 511: References
+ 512: [1] W. J. Yeo, W. Van Der Heever, R. Mao, E. Cambria, R. Satapathy, and G. Mengaldo, "A
+ 513: comprehensive review on financial explainable AI," Artif. Intell. Rev., vol. 58, Art. no. 189,
+ 514: 2025, doi: 10.1007/s10462-024-11077-7.
+ 515: [2] B. Goodman and S. Flaxman, "European Union regulations on algorithmic decision
+ 516: making and a 'right to explanation'," AI Mag., vol. 38, no. 3, pp. 50â€“57, 2017, doi:
+ 517: 10.1609/aimag.v38i3.2741.
+ 518: [3] O. Kaya, A. F. M. S. Shah, M. A. Karabulut, S. N. Karahan, M. S. Osmanca, and N. AcÄ±r,
+ 519: "Explainable artificial intelligence (XAI): Concepts, applications, challenges, and future
+ 520: perspectives," IEEE Access, vol. 14, 2026, doi: 10.1109/ACCESS.2026.3663161.
+ 521: Study Predictive
+ 522: metrics
+ 523: SHAP LIME SHAPâ€“LIME
+ 524: agreement
+ 525: Stability Group
+ 526: fairness
+ 527: Counterfactuals
+ 528: Chang et al.
+ 529: [10] (base)
+ 530: âœ“ â€“ â€“ â€“ â€“ â— â€“
+ 531: Misheva et al.
+ 532: [20]
+ 533: âœ“ âœ“ âœ“ â— â€“ â€“ â€“
+ 534: Rambauli et al.
+ 535: [6]
+ 536: âœ“ âœ“ âœ“ â— â€“ â€“ â€“
+ 537: Nwafor et al.
+ 538: [22]
+ 539: âœ“ âœ“ â€“ â€“ â€“ â— â€“
+ 540: Kumar et al. [13] âœ“ âœ“ â€“ â€“ â€“ âœ“ â€“
+ 541: Chen et al. [14] âœ“ âœ“ â€“ â€“ â€“ âœ“ â€“
+ 542: Visani et al. [23] âœ“ â€“ âœ“ â€“ âœ“ â€“ â€“
+ 543: Lin & Wang [12] âœ“ âœ“ â€“ â€“ â— â€“ â€“
+ 544: Gunonu et al.
+ 545: [16]
+ 546: âœ“ â€“ â€“ â€“ â€“ â€“ âœ“
+ 547: Proposed
+ 548: framework
+ 549: âœ“ âœ“ âœ“ âœ“ âœ“ âœ“ âœ“
+ 550: Chapter 2: Literature Review â€” Fair and Explainable AI for Credit Risk
+ 551: Page 6 of 8[4] S. M. Lundberg and S.-I. Lee, "A unified approach to interpreting model predictions," in
+ 552: Proc. Adv. Neural Inf. Process. Syst. (NeurIPS), vol. 30, 2017, pp. 4765â€“4774.
+ 553: [5] M. T. Ribeiro, S. Singh, and C. Guestrin, "'Why should I trust you?' Explaining the
+ 554: predictions of any classifier," in Proc. 22nd ACM SIGKDD Int. Conf. Knowl. Discov. Data
+ 555: Min., 2016, pp. 1135â€“1144, doi: 10.1145/2939672.2939778.
+ 556: [6] M. Rambauli, T. Ravele, and C. Sigauke, "Application of explainable AI and uncertainty
+ 557: quantification in credit risk assessment," Risks, vol. 14, no. 7, Art. no. 152, 2026, doi:
+ 558: 10.3390/risks14070152.
+ 559: [7] L.-H. Li, A. K. Sharma, and S.-T. Cheng, "Explainable AI based LightGBM prediction
+ 560: model to predict default borrower in social lending platform," Intell. Syst. Appl., vol. 26, Art.
+ 561: no. 200514, 2025, doi: 10.1016/j.iswa.2025.200514.
+ 562: [8] M. K. Nallakaruppan, H. Chaturvedi, V. Grover, B. Balusamy, P. Jaraut, J. Bahadur, V. P.
+ 563: Meena, and I. A. Hameed, "Credit risk assessment and financial decision support using
+ 564: explainable artificial intelligence," Risks, vol. 12, no. 10, Art. no. 164, 2024, doi:
+ 565: 10.3390/risks12100164.
+ 566: [9] M. K. Nallakaruppan, B. Balusamy, M. L. Shri, V. Malathi, and S. Bhattacharyya, "An
+ 567: explainable AI framework for credit evaluation and analysis," Appl. Soft Comput., vol. 153,
+ 568: Art. no. 111307, 2024, doi: 10.1016/j.asoc.2024.111307.
+ 569: [10] V. Chang, Q. A. Xu, S. H. Akinloye, V. Benson, and K. Hall, "Prediction of bank credit
+ 570: worthiness through credit risk analysis: An explainable machine learning study," Ann.
+ 571: Oper. Res., vol. 354, pp. 247â€“271, 2025, doi: 10.1007/s10479-024-06134-x.
+ 572: [11] K. Kalasampath, K. N. Spoorthi, and S. Sajeev, "A literature review on applications of
+ 573: explainable artificial intelligence (XAI)," IEEE Access, vol. 13, 2025.
+ 574: [12] L. Lin and Y. Wang, "SHAP stability in credit risk management: A case study in credit
+ 575: card default model," Risks, vol. 13, no. 12, Art. no. 238, 2025, doi: 10.3390/risks13120238.
+ 576: [13] D. Kumar, C. L. Bairwa, M. Kumar, A. Hegde, and B. Bhowmik, "Assessing fairness and
+ 577: transparency in credit scoring using explainable AI," in Proc. Control Instrum. Syst. Conf.
+ 578: (CISCON), Bengaluru, India, 2025, doi: 10.1109/CISCON66933.2025.11337606.
+ 579: [14] Y. Chen, P. Giudici, K. Liu, and E. Raffinetti, "Measuring fairness in credit ratings,"
+ 580: Expert Syst. Appl., vol. 258, Art. no. 125184, 2024, doi: 10.1016/j.eswa.2024.125184.
+ 581: [15] D. Slack, S. Hilgard, E. Jia, S. Singh, and H. Lakkaraju, "Fooling LIME and SHAP:
+ 582: Adversarial attacks on post hoc explanation methods," in Proc. AAAI/ACM Conf. AI, Ethics,
+ 583: Soc. (AIES), 2020, pp. 180â€“186, doi: 10.1145/3375627.3375830.
+ 584: [16] S. Gunonu, G. Altun, and M. Cavus, "Explainable bank failure prediction models:
+ 585: Counterfactual explanations to reduce the failure risk," Comput. Econ., 2026, doi:
+ 586: 10.1007/s10614-026-11353-4.
+ 587: Chapter 2: Literature Review â€” Fair and Explainable AI for Credit Risk
+ 588: Page 7 of 8[17] S. H. Cho and K.-S. Shin, "Feature-weighted counterfactual-based explanation for
+ 589: bankruptcy prediction," Expert Syst. Appl., vol. 216, Art. no. 119390, 2023, doi:
+ 590: 10.1016/j.eswa.2022.119390.
+ 591: [18] A. C. Bueff, M. CytryÅ„ski, R. Calabrese, M. Jones, J. Roberts, J. Moore, and I. Brown,
+ 592: "Machine learning interpretability for a stress scenario generation in credit scoring based
+ 593: on counterfactuals," Expert Syst. Appl., vol. 202, Art. no. 117271, 2022, doi:
+ 594: 10.1016/j.eswa.2022.117271.
+ 595: [19] N. Bussmann, P. Giudici, D. Marinelli, and J. Papenbrock, "Explainable machine learning
+ 596: in credit risk management," Comput. Econ., vol. 57, no. 1, pp. 203â€“216, 2021, doi:
+ 597: 10.1007/s10614-020-10042-0.
+ 598: [20] B. H. Misheva, J. Osterrieder, A. Hirsa, O. Kulkarni, and S. F. Lin, "Explainable AI in
+ 599: credit risk management," arXiv:2103.00949, 2021.
+ 600: [21] V. Moscato, A. Picariello, and G. SperlÃ­, "A benchmark of machine learning approaches
+ 601: for credit score prediction," Expert Syst. Appl., vol. 165, Art. no. 113986, 2021, doi:
+ 602: 10.1016/j.eswa.2020.113986.
+ 603: [22] C. N. Nwafor, O. Nwafor, and S. Brahma, "Enhancing transparency and fairness in
+ 604: automated credit decisions: An explainable novel hybrid machine learning approach," Sci.
+ 605: Rep., vol. 14, Art. no. 25174, 2024, doi: 10.1038/s41598-024-75026-8.
+ 606: [23] G. Visani, E. Bagli, F. Chesani, A. Poluzzi, and D. Capuzzo, "Statistical stability indices
+ 607: for LIME: Obtaining reliable explanations for machine learning models," J. Oper. Res. Soc.,
+ 608: vol. 73, no. 1, pp. 91â€“101, 2022, doi: 10.1080/01605682.2020.1865846.
+ 609: [24] N. Kozodoi, J. Jacob, and S. Lessmann, "Fairness in credit scoring: Assessment,
+ 610: implementation and profit implications," Eur. J. Oper. Res., vol. 297, no. 3, pp. 1083â€“1094,
+ 611: 2022, doi: 10.1016/j.ejor.2021.06.023.
+ 612: [25] R. K. Mothilal, A. Sharma, and C. Tan, "Explaining machine learning classifiers through
+ 613: diverse counterfactual explanations," in Proc. ACM Conf. Fairness, Accountability,
+ 614: Transparency (FAT*), 2020, pp. 607â€“617, doi: 10.1145/3351095.3372850.
+ 615: Chapter 2: Literature Review â€” Fair and Explainable AI for Credit Risk
+ 616: Page 8 of 8
+requirements.txt
+   1: fairlearn==0.15.0
+   2: lime==0.2.0.1
+   3: matplotlib==3.11.2
+   4: pandas==3.1.2
+   5: python-calamine==0.10.0
+   6: scikit-learn==1.9.1
+   7: scipy==1.18.1
+   8: shap==0.54.1
+   9: xgboost==3.4.1
+  10: dice-ml==0.12
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$n=0; Get-Content -LiteralPath '"'README.md' | ForEach-Object { "'$n++; '"'{0,4}: {1}' -f "'$n,$_ }; $n=0; Get-Content -LiteralPath '"'notes/chapter2.txt' | ForEach-Object { "'$n++; if($n -ge 340 -and $n -le 535) { '"'{0,4}: {1}' -f "'$n,$_ } }' in D:\BABU\project
+ succeeded in 1131ms:
+   1: # Fair and Explainable AI for Financial Risk Management: SHAP, LIME and Counterfactual Analysis
+   2: 
+   3: Final-year project. It extends Chang et al. (2025), *Prediction of bank credit worthiness through credit risk analysis: an explainable machine learning study*, Annals of Operations Research 354:247â€“271. It implements "Flowchart 2: Proposed Framework".
+   4: 
+   5: ## Dataset
+   6: UCI *Default of Credit Card Clients* (Taiwan, 2005): 30,000 clients, 23 features, 22.1% default rate. This is the same 30,000-record data used in the base paper (Kaggle mirror `praveengovi/credit-risk-classification-dataset`).
+   7: File: `data/credit_default.csv`. Source: https://archive.ics.uci.edu/dataset/350
+   8: 
+   9: ## Run
+  10: ```
+  11: py -3.13 -m venv .venv
+  12: .venv\Scripts\python -m pip install -r requirements.txt
+  13: .venv\Scripts\python run_all.py          # full run, about 5-10 min
+  14: .venv\Scripts\python run_all.py --fast   # quick check
+  15: ```
+  16: Outputs: `results/*.csv`, `results/summary.json`, `results/06_recommendations.txt`, `figures/*.png`.
+  17: 
+  18: ## Pipeline (run_all.py)
+  19: | Step | What | Output |
+  20: |---|---|---|
+  21: | 1 Preprocessing | Clean undocumented EDUCATION/MARRIAGE codes, stratified 75/25 split, class-imbalance weighting | `01_dataset_summary.csv` |
+  22: | 2 Models | Logistic Regression, Decision Tree, Random Forest, XGBoost; accuracy, precision, recall, F1, ROC-AUC | `02_model_performance.csv` |
+  23: | 3 SHAP vs LIME | Global + local explanations of XGBoost; rank correlation, top-5 overlap, sign agreement on 100 test cases | `03_*.csv`, `shap_*.png`, `lime_local_example.png`, `shap_vs_lime_global.png` |
+  24: | 4 Stability | (a) 1% Gaussian input noise Ã—10 per case, (b) LIME re-runs with new seeds, (c) SHAP global ranking after bootstrap retraining | `04_explanation_stability.csv`, `stability_boxplot.png` |
+  25: | 5 Fairness | Gender, age group (<30, 30-45, >45), credit-limit tercile (income proxy); per-group accuracy/TPR/FPR, demographic parity, equalized odds; SHAP weight of SEX/AGE per group; comparison with a model trained without SEX and AGE | `05_*.csv`, `fairness_by_group.png` |
+  26: | 6 Counterfactuals | DiCE on 10 rejected applicants; only actionable features change (current repayment status, repayments, current bill, credit limit up to 2Ã—); validity, sparsity, proximity | `06_counterfactuals.csv`, `06_recommendations.txt` |
+  27: 
+  28: ## Key results (seed 42)
+  29: **Model performance (test set, 7,500 clients)**
+  30: 
+  31: | Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
+  32: |---|---|---|---|---|---|
+  33: | Logistic Regression | 0.680 | 0.369 | 0.631 | 0.465 | 0.716 |
+  34: | Decision Tree | 0.774 | 0.490 | 0.558 | 0.522 | 0.759 |
+  35: | Random Forest | 0.775 | 0.493 | 0.595 | 0.539 | 0.777 |
+  36: | XGBoost | 0.760 | 0.468 | 0.620 | 0.533 | 0.777 |
+  37: 
+  38: **SHAP vs LIME agreement:** mean Spearman rank correlation 0.45. Top-5 Jaccard overlap 0.43. Sign agreement on SHAP's top-5 features 0.47. The two methods agree only moderately. Both rank LIMIT_BAL, BILL_AMT1, PAY_AMT1/2 high. SHAP ranks current repayment status PAY_1 first, but LIME ranks it 5th.
+  39: 
+  40: **Stability**
+  41: 
+  42: | | Rank corr. under 1% noise | Top-5 retained | Same-input re-run | Bootstrap retrain (global) |
+  43: |---|---|---|---|---|
+  44: | SHAP | 0.869 | 0.847 | 1.000 (deterministic) | 0.768 |
+  45: | LIME | 0.902 | 0.916 | 0.952 | â€“ |
+  46: 
+  47: **Fairness (XGBoost)**
+  48: 
+  49: | Attribute | DP diff | DP ratio | EO diff | DP diff without SEX/AGE | EO diff without SEX/AGE |
+  50: |---|---|---|---|---|---|
+  51: | Gender | 0.052 | 0.84 | 0.049 | 0.030 | 0.024 |
+  52: | Age group | 0.074 | 0.79 | 0.064 | 0.048 | 0.062 |
+  53: | Credit-limit group | 0.283 | 0.35 | 0.252 | 0.282 | 0.239 |
+  54: 
+  55: Removing SEX and AGE lowers the gender and age gaps. ROC-AUC drops only from 0.777 to 0.776. The large credit-limit gap stays, because credit limit is a strong legitimate risk signal and a wealth proxy. Disparity by wealth is the main fairness finding.
+  56: 
+  57: **Counterfactuals:** valid counterfactuals were found for 10 of 10 rejected applicants. Validity 100%, mean 1.8 features changed. Typical advice: clear the current overdue status (PAY_1 â†’ paid on time) and raise the next repayment amount.
+  58: 
+  59: ## Limitations
+  60: - LIMIT_BAL is a proxy for income. The dataset has no income field.
+  61: - Counterfactual repayment amounts can be large relative to the applicant's history. Tighter bounds or cost weights would make them more realistic.
+  62: - Single dataset and single seed. Repeat with several seeds for confidence intervals.
+ 340: pre-, in-, post-
+ 341: processing
+ 342: Seven credit
+ 343: datasets
+ 344: Fairness at
+ 345: modest profit cost
+ 346: Outcome-
+ 347: level only
+ 348: Attributions not
+ 349: examined
+ 350: 14 Chen et al.,
+ 351: 2024 [14]
+ 352: Measuring
+ 353: fairness in credit
+ 354: ratings
+ 355: Shapleyâ€“Lorenz
+ 356: values compared
+ 357: across groups
+ 358: ~20,000
+ 359: European SMEs
+ 360: Links
+ 361: explainability and
+ 362: fairness
+ 363: Firm-level
+ 364: data only
+ 365: Untested on
+ 366: consumer age,
+ 367: income groups
+ 368: 15 Kumar et al.,
+ 369: 2025 [13]
+ 370: Assessing
+ 371: fairness and
+ 372: transparency in
+ 373: credit scoring
+ 374: using XAI
+ 375: XGBoost,
+ 376: LightGBM, RF
+ 377: SHAP; Lending
+ 378: Club
+ 379: SHAP-based
+ 380: fairness review
+ 381: SHAP only No LIME or
+ 382: counterfactuals
+ 383: 16 Mothilal et al.,
+ 384: 2020 [25]
+ 385: Explaining ML
+ 386: classifiers
+ 387: through diverse
+ 388: counterfactual
+ 389: explanations
+ 390: Diverse, feasible
+ 391: counterfactual
+ 392: generation
+ 393: DiCE Several options
+ 394: per applicant
+ 395: Depends on
+ 396: constraint
+ 397: choice
+ 398: Not tested for
+ 399: stability or
+ 400: fairness
+ 401: 17 Bueff et al.,
+ 402: 2022 [18]
+ 403: ML
+ 404: interpretability for
+ 405: stress scenario
+ 406: generation in
+ 407: credit scoring
+ 408: based on
+ 409: counterfactuals
+ 410: Counterfactual
+ 411: measure; LR vs
+ 412: gradient boosting
+ 413: UK personal
+ 414: loans
+ 415: Captures decision
+ 416: boundary beyond
+ 417: AUC
+ 418: Model
+ 419: robustness
+ 420: focus
+ 421: Not linked to
+ 422: SHAP/LIME
+ 423: Chapter 2: Literature Review â€” Fair and Explainable AI for Credit Risk
+ 424: Page 4 of 8C. Critical Analysis and Comparison
+ 425: Predictive models. Tree ensembles such as gradient boosting, random forest, XGBoost
+ 426: and LightGBM outperform logistic regression in nearly every study [6]â€“[10], [22].
+ 427: Reported accuracy depends heavily on the dataset. Near-perfect results on HMEQ [6]
+ 428: contrast with the modest ROC-AUC on the 30,000-record default data used in [10] and
+ 429: [12]. Class imbalance is handled inconsistently, using oversampling [10], SMOTE [6] or
+ 430: cost-sensitive learning [16], and the choice also affects explanation quality [16]. This
+ 431: supports reporting accuracy, precision, recall, F1 and ROC-AUC together.
+ 432: Explanation methods. SHAP is the most widely used method because of its axiomatic
+ 433: basis [4] and its local and global coverage [13], [14], [19]. LIME is used mainly for case-level
+ 434: reasons [7]â€“[9], [20]. Several studies apply both [6]â€“[9], [20], but treat them as
+ 435: complementary views and do not measure how far their attributions agree. The base
+ 436: study [10] relies on model feature importance, which gives no applicant-level explanation.
+ 437: Stability and fairness. Stability is measured for one method at a time: LIME under
+ 438: sampling noise [23], or SHAP across random seeds [12]. No study tests both methods
+ 439: under input perturbation, resampling and retraining. Fairness research is mature at the
+ 440: outcome level [24], but links between fairness and explanations are recent and limited to
+ 441: SHAP [13], [14]. Removing sensitive attributes [22] does not rule out proxy bias, and
+ 442: explanations alone can hide a biased model [15].
+ 443: Counterfactuals. Counterfactual methods now produce diverse, feasible and sparse
+ 444: changes [16], [17], [25] and support credit stress testing [18]. However, they are evaluated
+ 445: separately from SHAP and LIME, and none tests whether recourse differs across
+ 446: demographic groups.
+ 447: TABLE II. Coverage of evaluation dimensions ( âœ“  addressed, â—  partly, â€“ not addressed)
+ 448: No. Author & Year Paper Title Methodology /
+ 449: Algorithms
+ 450: Technologies
+ 451: Used
+ 452: Advantages Limitations Research Gap
+ 453: 18 Cho & Shin,
+ 454: 2023 [17]
+ 455: Feature-weighted
+ 456: counterfactual-
+ 457: based explanation
+ 458: for bankruptcy
+ 459: prediction
+ 460: Genetic
+ 461: algorithm,
+ 462: importance-
+ 463: weighted
+ 464: Feature
+ 465: importance
+ 466: Sparse, relevant
+ 467: counterfactuals
+ 468: Corporate
+ 469: data only
+ 470: Fairness not
+ 471: assessed
+ 472: 19 Gunonu et al.,
+ 473: 2026 [16]
+ 474: Explainable bank
+ 475: failure prediction
+ 476: models:
+ 477: counterfactual
+ 478: explanations
+ 479: WhatIf, Multi-
+ 480: Objective, NICE;
+ 481: SMOTE, cost-
+ 482: sensitive
+ 483: US bank data NICE gave best
+ 484: counterfactuals
+ 485: Varies with
+ 486: balancing
+ 487: method
+ 488: No SHAP/LIME or
+ 489: fairness
+ 490: 20 Yeo et al., 2025
+ 491: [1]
+ 492: A comprehensive
+ 493: review on
+ 494: financial
+ 495: explainable AI
+ 496: Systematic
+ 497: review
+ 498: Literature
+ 499: survey
+ 500: FinXAI taxonomy Review only Calls for
+ 501: evaluation
+ 502: standards
+ 503: Chapter 2: Literature Review â€” Fair and Explainable AI for Credit Risk
+ 504: Page 5 of 8D. Summary
+ 505: Tree ensembles explained with SHAP or LIME are now established practice in credit risk.
+ 506: Stability, fairness and counterfactual actionability have each been studied, but separately
+ 507: and on different datasets, so results are hard to compare [1], [3], [11]. No reviewed study
+ 508: covers more than four of the seven dimensions in Table II. The proposed framework
+ 509: extends the base study [10] by evaluating all seven together for the same XGBoost model
+ 510: and dataset.
+ 511: References
+ 512: [1] W. J. Yeo, W. Van Der Heever, R. Mao, E. Cambria, R. Satapathy, and G. Mengaldo, "A
+ 513: comprehensive review on financial explainable AI," Artif. Intell. Rev., vol. 58, Art. no. 189,
+ 514: 2025, doi: 10.1007/s10462-024-11077-7.
+ 515: [2] B. Goodman and S. Flaxman, "European Union regulations on algorithmic decision
+ 516: making and a 'right to explanation'," AI Mag., vol. 38, no. 3, pp. 50â€“57, 2017, doi:
+ 517: 10.1609/aimag.v38i3.2741.
+ 518: [3] O. Kaya, A. F. M. S. Shah, M. A. Karabulut, S. N. Karahan, M. S. Osmanca, and N. AcÄ±r,
+ 519: "Explainable artificial intelligence (XAI): Concepts, applications, challenges, and future
+ 520: perspectives," IEEE Access, vol. 14, 2026, doi: 10.1109/ACCESS.2026.3663161.
+ 521: Study Predictive
+ 522: metrics
+ 523: SHAP LIME SHAPâ€“LIME
+ 524: agreement
+ 525: Stability Group
+ 526: fairness
+ 527: Counterfactuals
+ 528: Chang et al.
+ 529: [10] (base)
+ 530: âœ“ â€“ â€“ â€“ â€“ â— â€“
+ 531: Misheva et al.
+ 532: [20]
+ 533: âœ“ âœ“ âœ“ â— â€“ â€“ â€“
+ 534: Rambauli et al.
+ 535: [6]
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'lean-ctx.cmd -c "rg -n -i dimension|evaluation|fidelity|stability|fairness|actionability|complexity|coverage|robust|efficiency notes/chapter2.txt"' in D:\BABU\project
+ exited 1 in 2177ms:
+9 matches in 1F:
+/usr/bin/bash (9):
+  line 1: evaluation: cmd not found
+  line 1: fidelity: cmd not found
+  line 1: stability: cmd not found
+  line 1: fairness: cmd not found
+  line 1: actionability: cmd not found
+  line 1: complexity: cmd not found
+  line 1: coverage: cmd not found
+  line 1: robust: cmd not found
+  line 1: efficiency: cmd not found
+[lean-ctx: full output -> C:\Users\CodexSandboxOffline\.lean-ctx\tee\2026-12-05_164401_rg_-n_-i_dimension_evaluation_fidelity_s.log (redacted, 24h TTL)]
+
+hook: PostToolUse
+hook: PostToolUse Completed

@@ -1,0 +1,2 @@
+rows,features,default_rate,train,validation,test
+30000,23,0.2212,18000,4500,7500

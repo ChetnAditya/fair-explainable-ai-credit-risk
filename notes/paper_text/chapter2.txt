@@ -1,0 +1,616 @@
+Fair and Explainable AI for Financial Risk
+Management: A Comparative Analysis of
+SHAP, LIME, and Counterfactual
+Explanations
+ Oct 30, 2026  ·  @Chhavi Tiwari
+Abstract
+Machine learning models predict credit risk well, but their black box nature makes it hard
+for lenders, regulators and applicants to see why a loan is approved or rejected.
+Explanation methods such as SHAP and LIME are widely used to close that gap, yet they
+are rarely tested for stability or fairness, and they seldom tell an applicant what could
+change the outcome. This paper proposes a fair and explainable AI framework for
+financial risk management that extends an XGBoost based credit risk prediction study on
+bank loan data. The framework compares SHAP and LIME for global and local
+explanations, measures how stable their feature attributions stay under small input
+changes, resampling and model retraining, and checks whether predictions and
+attributions differ across income and age groups using standard fairness metrics. It then
+generates counterfactual explanations that show feasible feature changes capable of
+producing a different decision. Predictive quality is reported with accuracy, precision,
+recall, F1 score and ROC AUC, so that performance, explanation quality, stability, fairness
+and actionability are judged together in one setting. The expected outcome is a decision
+support framework that explains what risk decision is made, why it is made, how reliable
+the explanation is, whether group level gaps exist, and what could change the result.
+Index Terms: Explainable AI, credit risk, SHAP, LIME, counterfactual explanations,
+fairness, explanation stability
+I. Introduction
+Banks and lenders now rely on machine learning to decide who gets credit and on what
+terms. White box models are easy to read but often fall short on performance, while black
+box models usually deliver it [1]. The price is that the reasoning behind a single approval or
+rejection is hard to see. When an application is rejected, the applicant, the loan officer
+and the regulator all want to know why, and a bare risk score does not answer that. In
+Europe this is more than a courtesy, since the GDPR gives people affected by automated
+Chapter 2: Literature Review — Fair and Explainable AI for Credit Risk
+Page 1 of 8decisions a claim to meaningful information about the logic involved [2], [3]. Surveys of
+financial explainable AI describe the tension between predictive power and
+interpretability as one of the most debated issues in the field [1].
+Post hoc explanation methods have become the usual response. SHAP assigns each
+feature a contribution to a prediction using Shapley values from cooperative game theory
+[4], and LIME fits a simple local surrogate model around the instance being explained [5].
+Both are model agnostic, so they can sit on top of whichever classifier performs best. In
+credit risk they are now routine: recent studies pair them with logistic regression, random
+forests, XGBoost and LightGBM to explain default and creditworthiness predictions [6],
+[7], [8], [9]. The base study for this work, Chang et al. [10], compares several classifiers on
+a recent bank loan default dataset, evaluates them with accuracy, precision, recall, F1
+score and ROC AUC, and uses feature importance analysis to show which variables drive
+creditworthiness predictions. A wider review of XAI applications also finds SHAP and
+LIME to be the most common techniques, with SHAP preferred for its stability and
+mathematical guarantees [11].
+Explanations alone are not enough, though, and two problems keep coming up. The first is
+stability. An explanation is only useful if it stays roughly the same when the input or the
+model changes a little. LIME can give inconsistent explanations when the model behaves
+in a complex way or the perturbation settings are poorly chosen [11], and a study of 100
+XGBoost models on credit card default data found that SHAP stability varies with how
+important a feature is [12]. Kernel SHAP also assumes independent features, which fits
+badly with credit data where income and credit history move together [3]. The second
+problem is fairness. An accurate model can still treat groups differently. Recent work in
+credit scoring examines SHAP based fairness checks across demographic groups [13] and
+proposes fairness measures built on Shapley Lorenz values [14]. Explanations can also be
+manipulated: Slack et al. showed that LIME and SHAP can be fooled into hiding a biased
+model behind harmless looking features [15], which weakens audits that rely on
+explanations alone [3].
+A third gap is that an explanation rarely tells an applicant what to do next. Counterfactual
+explanations address this by showing the smallest feasible change that would flip a
+decision, and they have been applied to bank failure, bankruptcy and credit scoring stress
+testing [16], [17], [18]. Each of these strands has been studied, but mostly one at a time.
+The stability study above looks at SHAP only, fairness work tends to focus on outcomes
+rather than on how explanations differ between groups, and counterfactual work usually
+sits apart from the SHAP and LIME comparison. To our knowledge, few studies evaluate
+prediction quality, explanation quality, stability, group fairness and counterfactual
+actionability together in one common experimental setting. The lack of shared evaluation
+standards makes this harder, because results from different studies are difficult to
+compare [3], [11].
+Chapter 2: Literature Review — Fair and Explainable AI for Credit Risk
+Page 2 of 8This paper proposes a fair and explainable AI framework for financial risk management
+that builds on Chang et al. [10] and extends their credit risk prediction approach with
+XGBoost as the main model. We do not claim that SHAP, LIME, fairness analysis, stability
+testing or counterfactuals are new on their own. The contribution is evaluating them
+together. Specifically, this paper makes the following contributions:
+1. A comparison of SHAP and LIME in one financial risk setting, covering attribution
+agreement, explanation quality and computational behavior.
+2. A stability analysis of both methods under small input perturbations, resampling and
+model retraining.
+3. A fairness and bias analysis across income and age groups that looks at both
+predictions and feature attributions.
+4. Counterfactual explanations that show feasible, sparse feature changes leading to a
+different decision.
+5. An integrated framework that reports predictive performance, explanation quality,
+stability, fairness and actionability in one pipeline.
+II. Literature Review
+A. Overview
+This section reviews 20 studies on explainable credit risk modelling, published between
+2016 and 2026. They are grouped into five strands: the base study [10], ML and XAI for
+credit risk, explanation stability, fairness, and counterfactual explanations. Table I
+summarises each study. Subsection C compares the studies and identifies what remains
+open.
+B. Comparative Review of Existing Studies
+TABLE I. Comparative summary of reviewed studies
+No. Author & Year Paper Title Methodology /
+Algorithms
+Technologies
+Used
+Advantages Limitations Research Gap
+1 Chang et al.,
+2025 [10]
+(base)
+Prediction of bank
+credit worthiness
+through credit
+risk analysis: an
+explainable ML
+study
+LR, DT, RF,
+AdaBoost,
+Gradient
+Boosting; random
+oversampling;
+threshold tuning
+Model feature
+importance;
+30,000-record
+loan default
+data
+GB best (82.49%
+accuracy); key
+drivers PAY_0,
+PAY_2
+Feature
+importance
+only; modest
+ROC-AUC
+No SHAP/LIME,
+stability, fairness
+or counterfactuals
+2 Bussmann et
+al., 2021 [19]
+Explainable
+machine learning
+in credit risk
+management
+XGBoost;
+clustering of
+Shapley
+explanations
+SHAP; ~15,000
+European SMEs
+Groups borrowers
+by explanation
+similarity
+SHAP only Robustness and
+fairness untested
+3 Misheva et al.,
+2021 [20]
+Explainable AI in
+credit risk
+management
+ML scorers with
+local and global
+explanations
+LIME, SHAP;
+Lending Club
+Explanations
+match financial
+theory
+Agreement
+judged
+qualitatively
+No measured
+SHAP–LIME
+agreement
+Chapter 2: Literature Review — Fair and Explainable AI for Credit Risk
+Page 3 of 8No. Author & Year Paper Title Methodology /
+Algorithms
+Technologies
+Used
+Advantages Limitations Research Gap
+4 Moscato et al.,
+2021 [21]
+A benchmark of
+machine learning
+approaches for
+credit score
+prediction
+Classifiers with
+balancing;
+explainer
+comparison
+LIME, Anchors,
+SHAP, BEEF,
+LORE
+Broad benchmark
+of models and
+explainers
+Mostly
+qualitative
+comparison
+No stability or
+fairness metrics
+5 Nallakaruppan
+et al., 2024 [9]
+An explainable AI
+framework for
+credit evaluation
+and analysis
+Random Forest
+framework
+LIME, SHAP Accuracy 0.998 No robustness
+check
+No stability,
+fairness or
+recourse
+6 Nallakaruppan
+et al., 2024 [8]
+Credit risk
+assessment and
+financial decision
+support using XAI
+Decision Tree,
+Random Forest
+LIME, SHAP;
+P2P lending
+RF accuracy 0.93,
+stable on larger
+data
+Fairness not
+measured
+No group fairness
+metrics
+7 Nwafor et al.,
+2024 [22]
+Enhancing
+transparency and
+fairness in
+automated credit
+decisions
+1D-CNN +
+XGBoost stacked
+hybrid
+SHAP; Lending
+Club
+96% accuracy; fair
+after removing
+age, gender
+Proxy bias
+untested
+No formal fairness
+metrics
+8 Li et al., 2025
+[7]
+Explainable AI
+based LightGBM
+prediction model
+to predict default
+borrower
+LightGBM
+classifier
+LIME, SHAP;
+Lending Club
+0.87 accuracy Methods not
+compared
+No agreement or
+stability test
+9 Rambauli et al.,
+2026 [6]
+Application of XAI
+and uncertainty
+quantification in
+credit risk
+assessment
+LR, RF, XGBoost;
+predictive
+entropy,
+calibration
+Kernel SHAP,
+LIME, SMOTE;
+HMEQ
+AUC ≈ 0.999; flags
+uncertain cases
+One dataset Fairness and
+stability untested
+10 Visani et al.,
+2022 [23]
+Statistical stability
+indices for LIME
+Stability indices
+over repeated
+LIME runs
+LIME; gradient
+boosting
+Quantifies LIME
+randomness
+LIME only No SHAP–LIME
+stability
+comparison
+11 Lin & Wang,
+2025 [12]
+SHAP stability in
+credit risk
+management
+100 XGBoost
+models, varied
+seeds; Kendall's
+W
+TreeSHAP; UCI
+credit card
+data
+Mid-ranked
+features unstable
+(W ≈ 0.34)
+Seed variation
+only; SHAP
+only
+No perturbation
+or resampling
+tests
+12 Slack et al.,
+2020 [15]
+Fooling LIME and
+SHAP
+Adversarial
+scaffolding
+classifier
+LIME, SHAP;
+German Credit
+Shows biased
+models can be
+hidden
+Attack only,
+no defence
+Audits need
+separate fairness
+checks
+13 Kozodoi et al.,
+2022 [24]
+Fairness in credit
+scoring:
+assessment,
+implementation
+and profit
+implications
+Fairness criteria;
+pre-, in-, post-
+processing
+Seven credit
+datasets
+Fairness at
+modest profit cost
+Outcome-
+level only
+Attributions not
+examined
+14 Chen et al.,
+2024 [14]
+Measuring
+fairness in credit
+ratings
+Shapley–Lorenz
+values compared
+across groups
+~20,000
+European SMEs
+Links
+explainability and
+fairness
+Firm-level
+data only
+Untested on
+consumer age,
+income groups
+15 Kumar et al.,
+2025 [13]
+Assessing
+fairness and
+transparency in
+credit scoring
+using XAI
+XGBoost,
+LightGBM, RF
+SHAP; Lending
+Club
+SHAP-based
+fairness review
+SHAP only No LIME or
+counterfactuals
+16 Mothilal et al.,
+2020 [25]
+Explaining ML
+classifiers
+through diverse
+counterfactual
+explanations
+Diverse, feasible
+counterfactual
+generation
+DiCE Several options
+per applicant
+Depends on
+constraint
+choice
+Not tested for
+stability or
+fairness
+17 Bueff et al.,
+2022 [18]
+ML
+interpretability for
+stress scenario
+generation in
+credit scoring
+based on
+counterfactuals
+Counterfactual
+measure; LR vs
+gradient boosting
+UK personal
+loans
+Captures decision
+boundary beyond
+AUC
+Model
+robustness
+focus
+Not linked to
+SHAP/LIME
+Chapter 2: Literature Review — Fair and Explainable AI for Credit Risk
+Page 4 of 8C. Critical Analysis and Comparison
+Predictive models. Tree ensembles such as gradient boosting, random forest, XGBoost
+and LightGBM outperform logistic regression in nearly every study [6]–[10], [22].
+Reported accuracy depends heavily on the dataset. Near-perfect results on HMEQ [6]
+contrast with the modest ROC-AUC on the 30,000-record default data used in [10] and
+[12]. Class imbalance is handled inconsistently, using oversampling [10], SMOTE [6] or
+cost-sensitive learning [16], and the choice also affects explanation quality [16]. This
+supports reporting accuracy, precision, recall, F1 and ROC-AUC together.
+Explanation methods. SHAP is the most widely used method because of its axiomatic
+basis [4] and its local and global coverage [13], [14], [19]. LIME is used mainly for case-level
+reasons [7]–[9], [20]. Several studies apply both [6]–[9], [20], but treat them as
+complementary views and do not measure how far their attributions agree. The base
+study [10] relies on model feature importance, which gives no applicant-level explanation.
+Stability and fairness. Stability is measured for one method at a time: LIME under
+sampling noise [23], or SHAP across random seeds [12]. No study tests both methods
+under input perturbation, resampling and retraining. Fairness research is mature at the
+outcome level [24], but links between fairness and explanations are recent and limited to
+SHAP [13], [14]. Removing sensitive attributes [22] does not rule out proxy bias, and
+explanations alone can hide a biased model [15].
+Counterfactuals. Counterfactual methods now produce diverse, feasible and sparse
+changes [16], [17], [25] and support credit stress testing [18]. However, they are evaluated
+separately from SHAP and LIME, and none tests whether recourse differs across
+demographic groups.
+TABLE II. Coverage of evaluation dimensions ( ✓  addressed, ◐  partly, – not addressed)
+No. Author & Year Paper Title Methodology /
+Algorithms
+Technologies
+Used
+Advantages Limitations Research Gap
+18 Cho & Shin,
+2023 [17]
+Feature-weighted
+counterfactual-
+based explanation
+for bankruptcy
+prediction
+Genetic
+algorithm,
+importance-
+weighted
+Feature
+importance
+Sparse, relevant
+counterfactuals
+Corporate
+data only
+Fairness not
+assessed
+19 Gunonu et al.,
+2026 [16]
+Explainable bank
+failure prediction
+models:
+counterfactual
+explanations
+WhatIf, Multi-
+Objective, NICE;
+SMOTE, cost-
+sensitive
+US bank data NICE gave best
+counterfactuals
+Varies with
+balancing
+method
+No SHAP/LIME or
+fairness
+20 Yeo et al., 2025
+[1]
+A comprehensive
+review on
+financial
+explainable AI
+Systematic
+review
+Literature
+survey
+FinXAI taxonomy Review only Calls for
+evaluation
+standards
+Chapter 2: Literature Review — Fair and Explainable AI for Credit Risk
+Page 5 of 8D. Summary
+Tree ensembles explained with SHAP or LIME are now established practice in credit risk.
+Stability, fairness and counterfactual actionability have each been studied, but separately
+and on different datasets, so results are hard to compare [1], [3], [11]. No reviewed study
+covers more than four of the seven dimensions in Table II. The proposed framework
+extends the base study [10] by evaluating all seven together for the same XGBoost model
+and dataset.
+References
+[1] W. J. Yeo, W. Van Der Heever, R. Mao, E. Cambria, R. Satapathy, and G. Mengaldo, "A
+comprehensive review on financial explainable AI," Artif. Intell. Rev., vol. 58, Art. no. 189,
+2025, doi: 10.1007/s10462-024-11077-7.
+[2] B. Goodman and S. Flaxman, "European Union regulations on algorithmic decision
+making and a 'right to explanation'," AI Mag., vol. 38, no. 3, pp. 50–57, 2017, doi:
+10.1609/aimag.v38i3.2741.
+[3] O. Kaya, A. F. M. S. Shah, M. A. Karabulut, S. N. Karahan, M. S. Osmanca, and N. Acır,
+"Explainable artificial intelligence (XAI): Concepts, applications, challenges, and future
+perspectives," IEEE Access, vol. 14, 2026, doi: 10.1109/ACCESS.2026.3663161.
+Study Predictive
+metrics
+SHAP LIME SHAP–LIME
+agreement
+Stability Group
+fairness
+Counterfactuals
+Chang et al.
+[10] (base)
+✓ – – – – ◐ –
+Misheva et al.
+[20]
+✓ ✓ ✓ ◐ – – –
+Rambauli et al.
+[6]
+✓ ✓ ✓ ◐ – – –
+Nwafor et al.
+[22]
+✓ ✓ – – – ◐ –
+Kumar et al. [13] ✓ ✓ – – – ✓ –
+Chen et al. [14] ✓ ✓ – – – ✓ –
+Visani et al. [23] ✓ – ✓ – ✓ – –
+Lin & Wang [12] ✓ ✓ – – ◐ – –
+Gunonu et al.
+[16]
+✓ – – – – – ✓
+Proposed
+framework
+✓ ✓ ✓ ✓ ✓ ✓ ✓
+Chapter 2: Literature Review — Fair and Explainable AI for Credit Risk
+Page 6 of 8[4] S. M. Lundberg and S.-I. Lee, "A unified approach to interpreting model predictions," in
+Proc. Adv. Neural Inf. Process. Syst. (NeurIPS), vol. 30, 2017, pp. 4765–4774.
+[5] M. T. Ribeiro, S. Singh, and C. Guestrin, "'Why should I trust you?' Explaining the
+predictions of any classifier," in Proc. 22nd ACM SIGKDD Int. Conf. Knowl. Discov. Data
+Min., 2016, pp. 1135–1144, doi: 10.1145/2939672.2939778.
+[6] M. Rambauli, T. Ravele, and C. Sigauke, "Application of explainable AI and uncertainty
+quantification in credit risk assessment," Risks, vol. 14, no. 7, Art. no. 152, 2026, doi:
+10.3390/risks14070152.
+[7] L.-H. Li, A. K. Sharma, and S.-T. Cheng, "Explainable AI based LightGBM prediction
+model to predict default borrower in social lending platform," Intell. Syst. Appl., vol. 26, Art.
+no. 200514, 2025, doi: 10.1016/j.iswa.2025.200514.
+[8] M. K. Nallakaruppan, H. Chaturvedi, V. Grover, B. Balusamy, P. Jaraut, J. Bahadur, V. P.
+Meena, and I. A. Hameed, "Credit risk assessment and financial decision support using
+explainable artificial intelligence," Risks, vol. 12, no. 10, Art. no. 164, 2024, doi:
+10.3390/risks12100164.
+[9] M. K. Nallakaruppan, B. Balusamy, M. L. Shri, V. Malathi, and S. Bhattacharyya, "An
+explainable AI framework for credit evaluation and analysis," Appl. Soft Comput., vol. 153,
+Art. no. 111307, 2024, doi: 10.1016/j.asoc.2024.111307.
+[10] V. Chang, Q. A. Xu, S. H. Akinloye, V. Benson, and K. Hall, "Prediction of bank credit
+worthiness through credit risk analysis: An explainable machine learning study," Ann.
+Oper. Res., vol. 354, pp. 247–271, 2025, doi: 10.1007/s10479-024-06134-x.
+[11] K. Kalasampath, K. N. Spoorthi, and S. Sajeev, "A literature review on applications of
+explainable artificial intelligence (XAI)," IEEE Access, vol. 13, 2025.
+[12] L. Lin and Y. Wang, "SHAP stability in credit risk management: A case study in credit
+card default model," Risks, vol. 13, no. 12, Art. no. 238, 2025, doi: 10.3390/risks13120238.
+[13] D. Kumar, C. L. Bairwa, M. Kumar, A. Hegde, and B. Bhowmik, "Assessing fairness and
+transparency in credit scoring using explainable AI," in Proc. Control Instrum. Syst. Conf.
+(CISCON), Bengaluru, India, 2025, doi: 10.1109/CISCON66933.2025.11337606.
+[14] Y. Chen, P. Giudici, K. Liu, and E. Raffinetti, "Measuring fairness in credit ratings,"
+Expert Syst. Appl., vol. 258, Art. no. 125184, 2024, doi: 10.1016/j.eswa.2024.125184.
+[15] D. Slack, S. Hilgard, E. Jia, S. Singh, and H. Lakkaraju, "Fooling LIME and SHAP:
+Adversarial attacks on post hoc explanation methods," in Proc. AAAI/ACM Conf. AI, Ethics,
+Soc. (AIES), 2020, pp. 180–186, doi: 10.1145/3375627.3375830.
+[16] S. Gunonu, G. Altun, and M. Cavus, "Explainable bank failure prediction models:
+Counterfactual explanations to reduce the failure risk," Comput. Econ., 2026, doi:
+10.1007/s10614-026-11353-4.
+Chapter 2: Literature Review — Fair and Explainable AI for Credit Risk
+Page 7 of 8[17] S. H. Cho and K.-S. Shin, "Feature-weighted counterfactual-based explanation for
+bankruptcy prediction," Expert Syst. Appl., vol. 216, Art. no. 119390, 2023, doi:
+10.1016/j.eswa.2022.119390.
+[18] A. C. Bueff, M. Cytryński, R. Calabrese, M. Jones, J. Roberts, J. Moore, and I. Brown,
+"Machine learning interpretability for a stress scenario generation in credit scoring based
+on counterfactuals," Expert Syst. Appl., vol. 202, Art. no. 117271, 2022, doi:
+10.1016/j.eswa.2022.117271.
+[19] N. Bussmann, P. Giudici, D. Marinelli, and J. Papenbrock, "Explainable machine learning
+in credit risk management," Comput. Econ., vol. 57, no. 1, pp. 203–216, 2021, doi:
+10.1007/s10614-020-10042-0.
+[20] B. H. Misheva, J. Osterrieder, A. Hirsa, O. Kulkarni, and S. F. Lin, "Explainable AI in
+credit risk management," arXiv:2103.00949, 2021.
+[21] V. Moscato, A. Picariello, and G. Sperlí, "A benchmark of machine learning approaches
+for credit score prediction," Expert Syst. Appl., vol. 165, Art. no. 113986, 2021, doi:
+10.1016/j.eswa.2020.113986.
+[22] C. N. Nwafor, O. Nwafor, and S. Brahma, "Enhancing transparency and fairness in
+automated credit decisions: An explainable novel hybrid machine learning approach," Sci.
+Rep., vol. 14, Art. no. 25174, 2024, doi: 10.1038/s41598-024-75026-8.
+[23] G. Visani, E. Bagli, F. Chesani, A. Poluzzi, and D. Capuzzo, "Statistical stability indices
+for LIME: Obtaining reliable explanations for machine learning models," J. Oper. Res. Soc.,
+vol. 73, no. 1, pp. 91–101, 2022, doi: 10.1080/01605682.2020.1865846.
+[24] N. Kozodoi, J. Jacob, and S. Lessmann, "Fairness in credit scoring: Assessment,
+implementation and profit implications," Eur. J. Oper. Res., vol. 297, no. 3, pp. 1083–1094,
+2022, doi: 10.1016/j.ejor.2021.06.023.
+[25] R. K. Mothilal, A. Sharma, and C. Tan, "Explaining machine learning classifiers through
+diverse counterfactual explanations," in Proc. ACM Conf. Fairness, Accountability,
+Transparency (FAT*), 2020, pp. 607–617, doi: 10.1145/3351095.3372850.
+Chapter 2: Literature Review — Fair and Explainable AI for Credit Risk
+Page 8 of 8

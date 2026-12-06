@@ -1,0 +1,57 @@
+attribute,group,condition,stratum,n,actual_default_rate,adverse_selection_rate,favourable_selection_rate
+gender,female,actual_outcome,0,3560,0.0,0.0853932584269663,0.9146067415730337
+gender,female,actual_outcome,1,957,1.0,0.4608150470219436,0.5391849529780564
+gender,male,actual_outcome,0,2281,0.0,0.12056115738711091,0.8794388426128891
+gender,male,actual_outcome,1,702,1.0,0.4772079772079772,0.5227920227920229
+gender,female,model_score_quintile,"(0.011, 0.198]",991,0.06256306760847628,0.0,1.0
+gender,female,model_score_quintile,"(0.198, 0.308]",970,0.11134020618556702,0.0,1.0
+gender,female,model_score_quintile,"(0.308, 0.41]",897,0.14492753623188406,0.0,1.0
+gender,female,model_score_quintile,"(0.41, 0.63]",840,0.21785714285714286,0.0,1.0
+gender,female,model_score_quintile,"(0.63, 0.973]",819,0.5787545787545788,0.9096459096459096,0.09035409035409037
+gender,male,model_score_quintile,"(0.011, 0.198]",509,0.06483300589390963,0.0,1.0
+gender,male,model_score_quintile,"(0.198, 0.308]",530,0.10943396226415095,0.0,1.0
+gender,male,model_score_quintile,"(0.308, 0.41]",603,0.15257048092868988,0.0,1.0
+gender,male,model_score_quintile,"(0.41, 0.63]",660,0.23636363636363636,0.0,1.0
+gender,male,model_score_quintile,"(0.63, 0.973]",681,0.5330396475770925,0.895741556534508,0.10425844346549196
+age_group,<30,actual_outcome,0,1841,0.0,0.10266159695817491,0.8973384030418251
+age_group,<30,actual_outcome,1,539,1.0,0.49536178107606677,0.5046382189239332
+age_group,30-45,actual_outcome,0,3079,0.0,0.08801558947710296,0.911984410522897
+age_group,30-45,actual_outcome,1,805,1.0,0.4372670807453416,0.5627329192546584
+age_group,>45,actual_outcome,0,921,0.0,0.12920738327904452,0.8707926167209554
+age_group,>45,actual_outcome,1,315,1.0,0.4984126984126984,0.5015873015873016
+age_group,<30,model_score_quintile,"(0.011, 0.198]",413,0.048426150121065374,0.0,1.0
+age_group,<30,model_score_quintile,"(0.198, 0.308]",491,0.109979633401222,0.0,1.0
+age_group,<30,model_score_quintile,"(0.308, 0.41]",493,0.15415821501014199,0.0,1.0
+age_group,<30,model_score_quintile,"(0.41, 0.63]",469,0.208955223880597,0.0,1.0
+age_group,<30,model_score_quintile,"(0.63, 0.973]",514,0.566147859922179,0.8871595330739299,0.11284046692607008
+age_group,30-45,model_score_quintile,"(0.011, 0.198]",889,0.0686164229471316,0.0,1.0
+age_group,30-45,model_score_quintile,"(0.198, 0.308]",772,0.11269430051813471,0.0,1.0
+age_group,30-45,model_score_quintile,"(0.308, 0.41]",772,0.13989637305699482,0.0,1.0
+age_group,30-45,model_score_quintile,"(0.41, 0.63]",763,0.2214941022280472,0.0,1.0
+age_group,30-45,model_score_quintile,"(0.63, 0.973]",688,0.5523255813953488,0.9055232558139535,0.09447674418604646
+age_group,>45,model_score_quintile,"(0.011, 0.198]",198,0.0707070707070707,0.0,1.0
+age_group,>45,model_score_quintile,"(0.198, 0.308]",237,0.10548523206751055,0.0,1.0
+age_group,>45,model_score_quintile,"(0.308, 0.41]",235,0.16170212765957448,0.0,1.0
+age_group,>45,model_score_quintile,"(0.41, 0.63]",268,0.26865671641791045,0.0,1.0
+age_group,>45,model_score_quintile,"(0.63, 0.973]",298,0.5570469798657718,0.9261744966442953,0.0738255033557047
+credit_limit_group,low,actual_outcome,0,1933,0.0,0.1784790481117434,0.8215209518882566
+credit_limit_group,low,actual_outcome,1,808,1.0,0.5717821782178217,0.42821782178217827
+credit_limit_group,mid,actual_outcome,0,1861,0.0,0.09296077377753896,0.907039226222461
+credit_limit_group,mid,actual_outcome,1,468,1.0,0.4252136752136752,0.5747863247863247
+credit_limit_group,high,actual_outcome,0,2047,0.0,0.02979970688812897,0.9702002931118711
+credit_limit_group,high,actual_outcome,1,383,1.0,0.3002610966057441,0.6997389033942558
+credit_limit_group,low,model_score_quintile,"(0.011, 0.198]",66,0.045454545454545456,0.0,1.0
+credit_limit_group,low,model_score_quintile,"(0.198, 0.308]",338,0.11538461538461539,0.0,1.0
+credit_limit_group,low,model_score_quintile,"(0.308, 0.41]",722,0.1523545706371191,0.0,1.0
+credit_limit_group,low,model_score_quintile,"(0.41, 0.63]",732,0.22131147540983606,0.0,1.0
+credit_limit_group,low,model_score_quintile,"(0.63, 0.973]",883,0.5594563986409966,0.9139297848244621,0.08607021517553792
+credit_limit_group,mid,model_score_quintile,"(0.011, 0.198]",376,0.05851063829787234,0.0,1.0
+credit_limit_group,mid,model_score_quintile,"(0.198, 0.308]",664,0.11144578313253012,0.0,1.0
+credit_limit_group,mid,model_score_quintile,"(0.308, 0.41]",423,0.14184397163120568,0.0,1.0
+credit_limit_group,mid,model_score_quintile,"(0.41, 0.63]",456,0.21710526315789475,0.0,1.0
+credit_limit_group,mid,model_score_quintile,"(0.63, 0.973]",410,0.5195121951219512,0.9073170731707317,0.09268292682926826
+credit_limit_group,high,model_score_quintile,"(0.011, 0.198]",1058,0.0661625708884688,0.0,1.0
+credit_limit_group,high,model_score_quintile,"(0.198, 0.308]",498,0.10642570281124498,0.0,1.0
+credit_limit_group,high,model_score_quintile,"(0.308, 0.41]",355,0.14647887323943662,0.0,1.0
+credit_limit_group,high,model_score_quintile,"(0.41, 0.63]",312,0.25,0.0,1.0
+credit_limit_group,high,model_score_quintile,"(0.63, 0.973]",207,0.6280193236714976,0.8502415458937198,0.1497584541062802
